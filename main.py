@@ -112,7 +112,7 @@ api_key=api_key
 def gen_ans(query,documents):
     context="\n\n".join([doc.page_content for doc in documents])
 
-    prompt= ChatpromptTemplate.from_messages([
+    prompt = ChatPromptTemplate.from_messages([
         (
             "system","""
             You are a helpful assistant that answers questions based on the provided context.
@@ -140,12 +140,16 @@ def main():
     embeddings = generate_embeddings(chunks)
     vector_store = vectorstores(embeddings, chunks)
     bm25 =BM25(chunks)
-    ensemble_retriever = ensemble_retriever(bm25,vector_store)
+    retriever = ensemble_retriever(bm25,vector_store)
     while True:
         query = input("\nAsk a question (type exit to quit): ")
         if query.lower() == "exit":
             break
-        results = hybrid_search(query, ensemble_retriever)
+        results = hybrid_search(query, retriever)
         ranked_results = rerank_results(results, query)
         answer = gen_ans(query, ranked_results)
         print(answer)
+
+
+if __name__ == "__main__":
+    main()
