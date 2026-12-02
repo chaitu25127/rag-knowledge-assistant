@@ -10,6 +10,7 @@ class Source(BaseModel):
     filename: str | None = None
     page: int | None = None
     snippet: str
+    score: int | None = None
 
 
 class ChatResponse(BaseModel):

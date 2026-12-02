@@ -1,4 +1,6 @@
 import json
+import math
+import re
 import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -9,7 +11,7 @@ from fastapi.responses import StreamingResponse
 from backend.config import API_TOKEN, MAX_UPLOAD_MB, UPLOAD_DIR
 from backend.schemas import ChatRequest, ChatResponse, DocumentInfo, Source
 from backend.services.generate import generate_answer, stream_answer
-from backend.services.rerank import rerank
+from backend.services.rerank import rerank_scored
 from backend.state import kb
 
 ALLOWED = {".pdf", ".csv", ".txt"}
@@ -49,15 +51,32 @@ def save_upload(file: UploadFile, dest: Path):
             handle.write(chunk)
 
 
-def to_sources(docs):
+def confidence(score):
+    # cross-encoder output is a logit, squash it into 0..100
+    return round(100 / (1 + math.exp(-score)))
+
+
+def excerpt(text, question):
+    text = " ".join(text.split())
+    words = {word.lower().strip(".,:;!?()") for word in question.split()}
+    words = {word for word in words if len(word) > 3}
+    sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+", text) if part.strip()]
+    best = text
+    if sentences and words:
+        best = max(sentences, key=lambda line: sum(w in line.lower() for w in words))
+    return best[:240] + ("..." if len(best) > 240 else "")
+
+
+def to_sources(scored, question):
     sources = []
-    for doc in docs:
+    for doc, score in scored:
         page = doc.metadata.get("page")
         sources.append(
             Source(
                 filename=doc.metadata.get("filename"),
                 page=page + 1 if isinstance(page, int) else None,
-                snippet=" ".join(doc.page_content.split())[:200],
+                snippet=excerpt(doc.page_content, question),
+                score=confidence(score),
             )
         )
     return sources
@@ -101,25 +120,25 @@ def delete_document(doc_id: str):
 
 @app.post("/chat", response_model=ChatResponse, dependencies=[auth])
 def chat(request: ChatRequest):
-    top = rerank(kb.search(request.question), request.question, top_n=request.top_k)
+    top = rerank_scored(kb.search(request.question), request.question, top_n=request.top_k)
     if not top:
         return ChatResponse(answer="Nothing has been indexed yet.", sources=[])
     try:
-        answer = generate_answer(request.question, top)
+        answer = generate_answer(request.question, [doc for doc, _ in top])
     except Exception as error:
         raise HTTPException(status_code=502, detail=f"LLM request failed: {error}") from error
-    return ChatResponse(answer=answer, sources=to_sources(top))
+    return ChatResponse(answer=answer, sources=to_sources(top, request.question))
 
 
 @app.post("/chat/stream", dependencies=[auth])
 def chat_stream(request: ChatRequest):
-    top = rerank(kb.search(request.question), request.question, top_n=request.top_k)
-    sources = [source.model_dump() for source in to_sources(top)]
+    top = rerank_scored(kb.search(request.question), request.question, top_n=request.top_k)
+    sources = [source.model_dump() for source in to_sources(top, request.question)]
 
     def events():
         yield json.dumps({"type": "sources", "sources": sources}) + "\n"
         if top:
-            for token in stream_answer(request.question, top):
+            for token in stream_answer(request.question, [doc for doc, _ in top]):
                 yield json.dumps({"type": "token", "token": token}) + "\n"
         else:
             yield json.dumps({"type": "token", "token": "Nothing has been indexed yet."}) + "\n"
