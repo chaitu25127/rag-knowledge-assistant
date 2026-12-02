@@ -1,3 +1,5 @@
+# vercel looks for the FastAPI instance at the top level of main.py
+from backend.app import app
 from backend.services.pipeline import ask, ingest
 
 
