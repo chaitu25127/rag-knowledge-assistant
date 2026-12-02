@@ -11,6 +11,7 @@ env/
 
 # Vector store
 chroma_db/
+data/uploads/
 
 # OS / editor
 .DS_Store

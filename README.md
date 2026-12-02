@@ -1,8 +1,8 @@
 # RAG Knowledge Assistant
 
-Ask questions about a document and get answers from it, instead of scrolling through 40 pages looking for one paragraph.
+Ask questions about your documents and get answers from them, instead of scrolling through 40 pages looking for one paragraph.
 
-It loads a file, cuts it into chunks, and does keyword plus vector search before handing the best chunks to an LLM. If the answer isn't in the file, it says so.
+It loads a file, cuts it into chunks, and does keyword plus vector search before handing the best chunks to an LLM. If the answer isn't in the document, it says so.
 
 ## What it does
 
@@ -11,6 +11,7 @@ It loads a file, cuts it into chunks, and does keyword plus vector search before
 - Embeds with `all-MiniLM-L6-v2` and stores the vectors in Chroma
 - Searches with BM25 and vector search together, then reranks the hits with a cross encoder
 - Answers with `openai/gpt-oss-20b` on Groq, temperature 0
+- Ships a FastAPI backend and a Streamlit chat UI
 
 ## Setup
 
@@ -19,33 +20,50 @@ Python 3.10 or newer, and a Groq API key.
 ```powershell
 python -m venv .venv
 .venv\Scripts\activate
-pip install langchain langchain-classic langchain-community langchain-groq langchain-huggingface langchain-text-splitters chromadb sentence-transformers rank-bm25 python-dotenv pypdf
+pip install -r requirements.txt
 ```
 
-Put the key in `.env`:
+Copy `.env.example` to `.env` and fill in the key:
 
 ```
-API_KEY=your_key_here
+GROQ_API_KEY=your_key_here
 ```
 
 ## Running it
+
+Backend:
+
+```
+uvicorn backend.app:app --port 8000
+```
+
+UI, in a second terminal:
+
+```
+streamlit run frontend/app.py
+```
+
+Open http://localhost:8501, upload a document from the sidebar, then ask questions. The API is browsable at http://localhost:8000/docs.
+
+The command line version still works:
 
 ```
 python main.py
 ```
 
-It asks for a file path, then you can keep asking questions until you type `exit`. First run downloads the embedding and reranker models, so it takes a while. Later runs start faster.
+First run downloads the embedding and reranker models, so it takes a while.
 
 ## Files
 
-- `main.py` is the whole pipeline
+- `backend/` is the API and the retrieval pipeline
+- `frontend/app.py` is the Streamlit UI
+- `main.py` is the command line version
+- `chroma_db/` holds the vectors, created on first run
 - `.env` holds the API key and is not committed
-- `chroma_db/` gets created on the first run
 
 ## Known issues
 
-- One file per run
-- Running it again on the same file adds the chunks a second time
 - BM25 uses k=20 but the vector retriever defaults to k=4, so the 50/50 blend leans towards keywords
-- `docx` is imported but not handled in `load_document`, and it needs the `docx2txt` package anyway
+- Scanned PDFs return nothing, there is no OCR
+- No conversation memory, each question is answered on its own
 - No tests
