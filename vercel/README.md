@@ -28,9 +28,10 @@ Copy the REST URL and REST token from the Connect panel.
 
 ## Deploy on Vercel
 
+The repo root is the entry point. `main.py` re-exports the FastAPI app from this folder, and the root `requirements.txt` holds the small dependency set, so the deploy works without changing Root Directory.
+
 1. Import the repository.
-2. In the project, open Settings, General, Root Directory, and set it to `vercel`. Save.
-3. Add these environment variables for Production and Preview:
+2. Add these environment variables for Production and Preview:
 
 ```
 GROQ_API_KEY=...
@@ -41,9 +42,30 @@ API_TOKEN=some-long-random-string
 MAX_UPLOAD_MB=4
 ```
 
-4. Redeploy. Vercel detects `main.py` and `requirements.txt` inside `vercel/`.
-5. Open `https://your-project.vercel.app/health`. It should say `{"status":"ok","missing":[]}`.
-6. Open `/docs` to try upload and chat from the FastAPI page.
+3. Redeploy. Vercel uses the root `main.py` and root `requirements.txt`.
+4. Open `https://your-project.vercel.app/health`. It should say `{"status":"ok","missing":[]}`.
+5. Open `/docs` to try upload and chat from the FastAPI page.
+
+If you prefer, you can still set Root Directory to `vercel`. That folder has its own `requirements.txt`, and `main.py` here adjusts its import path so it works either way.
+
+## Run it locally
+
+From the repo root:
+
+```
+pip install -r requirements.txt
+uvicorn vercel.main:app --port 8000
+```
+
+Or from inside this folder:
+
+```
+cd vercel
+pip install -r requirements.txt
+uvicorn main:app --port 8000
+```
+
+Put the values in `vercel/.env` first.
 
 ## Point the Streamlit UI at it
 
@@ -72,13 +94,3 @@ Community Cloud uses `frontend/requirements.txt`, so it never installs torch.
 - Upstash is eventually consistent. A new document can take a second to show in `/documents`.
 - The free Upstash tier allows 10,000 queries and updates per day.
 - Cohere trial keys are rate limited. Uploading many large documents in a row can hit that.
-
-## Run it locally
-
-```
-cd vercel
-pip install -r requirements.txt
-uvicorn main:app --port 8000
-```
-
-Put the values in `vercel/.env` first.

@@ -20,7 +20,7 @@ Python 3.10 or newer, and a Groq API key.
 ```powershell
 python -m venv .venv
 .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements-local.txt
 ```
 
 Copy `.env.example` to `.env` and fill in the key:
@@ -55,18 +55,22 @@ First run downloads the embedding and reranker models, so it takes a while.
 
 ## Files
 
-- `backend/` is the API and the retrieval pipeline
+- `backend/` is the local API and retrieval pipeline
 - `frontend/app.py` is the Streamlit UI
-- `main.py` is the command line version
-- `vercel/` is a serverless version of the API for Vercel
+- `main.py` is the command line version and the Vercel entry point
+- `vercel/` is the serverless API used by Vercel
+- `requirements.txt` is the small dependency set Vercel installs
+- `requirements-local.txt` is the full set for running everything locally
 - `chroma_db/` holds the vectors, created on first run
 - `.env` holds the API key and is not committed
 
 ## Deploying
 
-The main backend needs torch and a writable disk, so it runs on Railway, Render or Fly.io with a volume.
+The local backend needs torch and a writable disk, so it runs on Railway, Render or Fly.io with a volume.
 
-For Vercel, use the separate app in `vercel/`. It swaps torch and Chroma for Cohere and Upstash, so the bundle stays small and nothing is written to disk. Setup is in `vercel/README.md`.
+For Vercel, the repo root is the entry point. `main.py` exposes the FastAPI app from `vercel/main.py`, and the root `requirements.txt` only contains the light serverless dependencies, so the bundle stays small. Leave Root Directory empty in the Vercel project, or set it to `.`.
+
+The app uses Cohere for embeddings and reranking, Upstash for vectors, and Groq for answers. Setup is in `vercel/README.md`.
 
 Vercel hosts the API only. Streamlit needs a long-running server, so the UI goes on Streamlit Community Cloud:
 

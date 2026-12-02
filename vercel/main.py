@@ -1,8 +1,13 @@
 import hashlib
 import json
+import os
 import re
+import sys
 import uuid
 from pathlib import Path
+
+# Works whether this file is imported as vercel.main or as a top-level module.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from fastapi import Depends, FastAPI, File, Header, HTTPException, UploadFile
 from fastapi.responses import StreamingResponse

@@ -1,9 +1,10 @@
 # vercel looks for the FastAPI instance at the top level of main.py
-from backend.app import app
-from backend.services.pipeline import ask, ingest
+from vercel.main import app
 
 
 def main():
+    from backend.services.pipeline import ask, ingest
+
     file_path = input("Enter the file path: ").strip().strip('"')
     retriever = ingest(file_path)
     print(f"indexed {file_path}")

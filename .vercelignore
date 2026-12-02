@@ -1,0 +1,8 @@
+backend/
+data/
+chroma_db/
+Dockerfile
+.dockerignore
+.env
+.vercelignore
+__pycache__/
