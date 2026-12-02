@@ -1,100 +1,51 @@
 # RAG Knowledge Assistant
 
-A local retrieval-augmented generation (RAG) assistant. Point it at a document, ask questions in plain English, and get grounded answers with hybrid search and cross-encoder reranking.
+Ask questions about a document and get answers from it, instead of scrolling through 40 pages looking for one paragraph.
 
-## Features
+It loads a file, cuts it into chunks, and does keyword plus vector search before handing the best chunks to an LLM. If the answer isn't in the file, it says so.
 
-- **Multi-format ingestion** — PDF, CSV, and TXT documents
-- **Semantic chunking** — recursive splitting at 1,000 characters with 200-character overlap
-- **Local embeddings** — `all-MiniLM-L6-v2` via Hugging Face, no API calls for vectorization
-- **Persistent vector store** — ChromaDB saved to `./chroma_db`
-- **Hybrid retrieval** — BM25 keyword search fused with dense vector search (50/50)
-- **Cross-encoder reranking** — `ms-marco-MiniLM-L-6-v2` narrows results to the top 5
-- **Grounded answers** — Groq-hosted `openai/gpt-oss-20b` at temperature 0; replies "I don't know" when the context lacks the answer
+## What it does
 
-## Tech Stack
+- Reads PDF, CSV and TXT
+- Splits text into 1000 character chunks with 200 overlap
+- Embeds with `all-MiniLM-L6-v2` and stores the vectors in Chroma
+- Searches with BM25 and vector search together, then reranks the hits with a cross encoder
+- Answers with `openai/gpt-oss-20b` on Groq, temperature 0
 
-| Layer | Tool |
-| --- | --- |
-| Orchestration | LangChain (`langchain`, `langchain-classic`) |
-| Embeddings | `sentence-transformers/all-MiniLM-L6-v2` |
-| Vector store | ChromaDB |
-| Keyword search | BM25 (`rank-bm25`) |
-| Reranker | `cross-encoder/ms-marco-MiniLM-L-6-v2` |
-| LLM | Groq — `openai/gpt-oss-20b` |
-| Runtime | Python 3.12 |
+## Setup
 
-## How It Works
-
-1. **Load** — the file is parsed with `PyPDFLoader`, `CSVLoader`, or `TextLoader`.
-2. **Chunk** — text is split into overlapping passages so context survives boundaries.
-3. **Embed** — each chunk is converted into a 384-dimension vector locally.
-4. **Index** — vectors are written to Chroma in `./chroma_db`.
-5. **Retrieve** — BM25 (`k=20`) and vector search results are merged by `EnsembleRetriever`.
-6. **Rerank** — the cross-encoder scores every `(query, chunk)` pair and keeps the best 5.
-7. **Generate** — the top chunks become context for the LLM, which answers strictly from that context.
-
-## Project Structure
-
-```
-RAG Knowledge Assistant/
-├── main.py          # loader, chunker, indexer, retriever, reranker, LLM chain
-├── .env             # API key (git-ignored)
-├── .gitignore
-├── README.md
-└── chroma_db/       # created automatically on first run
-```
-
-## Prerequisites
-
-- Python 3.10+
-- A [Groq API key](https://console.groq.com/keys)
-
-## Installation
+Python 3.10 or newer, and a Groq API key.
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\activate
-
-pip install langchain langchain-classic langchain-community langchain-groq `
-  langchain-huggingface langchain-text-splitters chromadb sentence-transformers `
-  rank-bm25 python-dotenv pypdf
+pip install langchain langchain-classic langchain-community langchain-groq langchain-huggingface langchain-text-splitters chromadb sentence-transformers rank-bm25 python-dotenv pypdf
 ```
 
-The embedding and reranker models are downloaded from Hugging Face on first run, so the initial startup takes longer.
+Put the key in `.env`:
 
-## Configuration
-
-Create a `.env` file in the project root:
-
-```env
-API_KEY=your_groq_api_key_here
+```
+API_KEY=your_key_here
 ```
 
-The script exits with an error if the key is missing.
+## Running it
 
-## Usage
-
-```powershell
+```
 python main.py
 ```
 
-```
-Enter the file path: C:\docs\handbook.pdf
+It asks for a file path, then you can keep asking questions until you type `exit`. First run downloads the embedding and reranker models, so it takes a while. Later runs start faster.
 
-Ask a question (type exit to quit): What is the leave policy?
-```
+## Files
 
-Type `exit` to quit. Supported extensions: `.pdf`, `.csv`, `.txt`.
+- `main.py` is the whole pipeline
+- `.env` holds the API key and is not committed
+- `chroma_db/` gets created on the first run
 
-## Known Limitations
+## Known issues
 
-- Only one document is ingested per session.
-- Re-running on the same file re-indexes it, so chunks accumulate in the `chroma_db` collection.
-- The vector retriever uses its default `k=4` while BM25 uses `k=20`, which skews the 50/50 blend toward keyword search.
-- `.docx` loading is imported but not wired up; it also requires the `docx2txt` package.
-- No test suite or evaluation harness yet.
-
-## License
-
-Not specified yet.
+- One file per run
+- Running it again on the same file adds the chunks a second time
+- BM25 uses k=20 but the vector retriever defaults to k=4, so the 50/50 blend leans towards keywords
+- `docx` is imported but not handled in `load_document`, and it needs the `docx2txt` package anyway
+- No tests
