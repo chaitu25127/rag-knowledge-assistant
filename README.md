@@ -58,8 +58,23 @@ First run downloads the embedding and reranker models, so it takes a while.
 - `backend/` is the API and the retrieval pipeline
 - `frontend/app.py` is the Streamlit UI
 - `main.py` is the command line version
+- `vercel/` is a serverless version of the API for Vercel
 - `chroma_db/` holds the vectors, created on first run
 - `.env` holds the API key and is not committed
+
+## Deploying
+
+The main backend needs torch and a writable disk, so it runs on Railway, Render or Fly.io with a volume.
+
+For Vercel, use the separate app in `vercel/`. It swaps torch and Chroma for Cohere and Upstash, so the bundle stays small and nothing is written to disk. Setup is in `vercel/README.md`.
+
+Vercel hosts the API only. Streamlit needs a long-running server, so the UI goes on Streamlit Community Cloud:
+
+1. Deploy the Vercel project with Root Directory set to `vercel` and the env vars from `vercel/README.md`.
+2. On share.streamlit.io, create an app from this repo with `frontend/app.py` as the entrypoint.
+3. In the app secrets, set `API_URL` to the Vercel URL and `API_TOKEN` to the same token.
+
+Community Cloud reads `frontend/requirements.txt`, so it installs Streamlit and requests only, not torch.
 
 ## Known issues
 

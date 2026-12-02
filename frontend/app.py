@@ -6,15 +6,23 @@ import os
 import requests
 import streamlit as st
 
-API = os.getenv("API_URL", "http://127.0.0.1:8000")
-TOKEN = os.getenv("API_TOKEN", "")
-HEADERS = {"Authorization": f"Bearer {TOKEN}"} if TOKEN else {}
-
 st.set_page_config(
     page_title="RAG Assistant",
     layout="wide",
     initial_sidebar_state="expanded",
 )
+
+
+def secret(name, default=""):
+    try:
+        return st.secrets.get(name, default)
+    except Exception:
+        return os.getenv(name, default)
+
+
+API = secret("API_URL", "http://127.0.0.1:8000")
+TOKEN = secret("API_TOKEN", "")
+HEADERS = {"Authorization": f"Bearer {TOKEN}"} if TOKEN else {}
 
 st.markdown(
     """
@@ -383,9 +391,25 @@ def source_cards(sources):
     return "".join(cards)
 
 
+def plain_reply(prompt):
+    try:
+        response = requests.post(
+            f"{API}/chat",
+            json={"question": prompt},
+            headers=HEADERS,
+            timeout=300,
+        )
+        response.raise_for_status()
+        body = response.json()
+        return body.get("answer", ""), body.get("sources", [])
+    except (requests.RequestException, ValueError) as error:
+        return f"Request failed: {error}", []
+
+
 def stream_reply(prompt, reply_slot, source_slot):
     answer = ""
     sources = []
+    saw_event = False
     try:
         with requests.post(
             f"{API}/chat/stream",
@@ -398,6 +422,7 @@ def stream_reply(prompt, reply_slot, source_slot):
             for line in response.iter_lines():
                 if not line:
                     continue
+                saw_event = True
                 event = json.loads(line)
                 if event["type"] == "sources":
                     sources = event["sources"]
@@ -406,8 +431,12 @@ def stream_reply(prompt, reply_slot, source_slot):
                     reply_slot.markdown(answer + "▌")
                 elif event["type"] == "done":
                     break
-    except requests.RequestException as error:
-        answer = f"Request failed: {error}"
+    except (requests.RequestException, ValueError):
+        pass
+
+    # Some proxies buffer or drop the NDJSON stream, so ask the plain endpoint.
+    if not saw_event:
+        answer, sources = plain_reply(prompt)
 
     reply_slot.markdown(answer or "No answer returned.")
     if sources:
@@ -474,7 +503,7 @@ with st.sidebar:
                     f"{API}/documents",
                     files={"file": (uploaded.name, uploaded.getvalue(), uploaded.type)},
                     headers=HEADERS,
-                    timeout=60,
+                    timeout=300,
                 )
             if response.ok:
                 st.rerun()
