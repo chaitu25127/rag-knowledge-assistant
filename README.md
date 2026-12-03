@@ -59,6 +59,7 @@ First run downloads the embedding and reranker models, so it takes a while.
 - `frontend/app.py` is the Streamlit UI
 - `main.py` is the command line version and the Vercel entry point
 - `vercel/` is the serverless API used by Vercel
+- `vercel/static/` is the chat page served by Vercel
 - `requirements.txt` is the small dependency set Vercel installs
 - `requirements-local.txt` is the full set for running everything locally
 - `chroma_db/` holds the vectors, created on first run
@@ -66,17 +67,18 @@ First run downloads the embedding and reranker models, so it takes a while.
 
 ## Deploying
 
-The local backend needs torch and a writable disk, so it runs on Railway, Render or Fly.io with a volume.
+The simplest path is Vercel alone. One project serves the chat page and the API at the same URL, so there is nothing to run on your machine.
 
-For Vercel, the repo root is the entry point. `main.py` exposes the FastAPI app from `vercel/main.py`, and the root `requirements.txt` only contains the light serverless dependencies, so the bundle stays small. Leave Root Directory empty in the Vercel project, or set it to `.`.
+1. Import the repo in Vercel and leave Root Directory empty, or set it to the repo root.
+2. Add the env vars listed in `vercel/README.md`.
+3. Redeploy and open `https://your-project.vercel.app/`.
 
-The app uses Cohere for embeddings and reranking, Upstash for vectors, and Groq for answers. Setup is in `vercel/README.md`.
+The repo root is the entry point. `main.py` exposes the FastAPI app from `vercel/main.py`, the root `requirements.txt` holds only the light serverless dependencies, and `vercel/static/` holds the page. The app uses Cohere for embeddings and reranking, Upstash for vectors, and Groq for answers.
 
-Vercel hosts the API only. Streamlit needs a long-running server, so the UI goes on Streamlit Community Cloud:
+The Streamlit UI still works if you prefer it. It needs a long-running server, so it goes on Streamlit Community Cloud:
 
-1. Deploy the Vercel project with Root Directory set to `vercel` and the env vars from `vercel/README.md`.
-2. On share.streamlit.io, create an app from this repo with `frontend/app.py` as the entrypoint.
-3. In the app secrets, set `API_URL` to the Vercel URL and `API_TOKEN` to the same token.
+1. On share.streamlit.io, create an app from this repo with `frontend/app.py` as the entrypoint.
+2. In the app secrets, set `API_URL` to the Vercel URL and `API_TOKEN` to the same token.
 
 Community Cloud reads `frontend/requirements.txt`, so it installs Streamlit and requests only, not torch.
 

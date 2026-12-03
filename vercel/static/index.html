@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="mark"></span>RAG Assistant</div>
+      <button class="new-chat" id="new-chat" type="button">+ New chat</button>
+      <input class="search" id="search" type="search" placeholder="Search documents" autocomplete="off">
+      <div class="sect" id="doc-count">Documents</div>
+      <div class="docs" id="docs"></div>
+      <div class="sect">Add a document</div>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept=".pdf,.csv,.txt" hidden>
+        <span id="file-label">Choose a PDF, CSV or TXT</span>
+      </label>
+      <button class="upload" id="upload" type="button" disabled>Upload</button>
+      <div class="notice" id="notice" hidden></div>
+      <div class="offline" id="offline" hidden></div>
+    </aside>
+
+    <main class="chat">
+      <div class="mobile-bar">
+        <button class="menu" id="menu" type="button" aria-label="Open documents">&#8801;</button>
+        <span class="brand-mini"><span class="mark"></span>RAG Assistant</span>
+      </div>
+      <div class="chat-scroll" id="chat-scroll">
+        <div class="empty" id="empty">
+          <div class="greet" id="greet">Hello</div>
+          <div class="sub">Ask anything about the documents in your workspace.</div>
+          <div class="sect">Try</div>
+          <div class="chips">
+            <button type="button" data-q="Summarize the document">Summarize</button>
+            <button type="button" data-q="What are the key points?">Key points</button>
+            <button type="button" data-q="Explain the main topic">Explain</button>
+            <button type="button" data-q="Find the important details">Find a detail</button>
+          </div>
+        </div>
+        <div class="messages" id="messages"></div>
+      </div>
+      <form class="composer" id="composer">
+        <input id="question" type="text" placeholder="Ask about your documents" autocomplete="off">
+        <button type="submit" id="send">Send</button>
+      </form>
+    </main>
+
+    <aside class="rail">
+      <div class="rail-h">Recent</div>
+      <div class="recent" id="recent"></div>
+      <div class="rail-h" style="margin-top:1.5rem">Index</div>
+      <div class="stat"><span>Documents</span><b id="stat-docs">0</b></div>
+      <div class="stat"><span>Chunks</span><b id="stat-chunks">0</b></div>
+      <div class="stat"><span>Status</span><b class="ok" id="stat-status">empty</b></div>
+    </aside>
+  </div>
+
+  <div class="scrim" id="scrim"></div>
+  <noscript>This page needs JavaScript to run.</noscript>
+  <script>window.__API_TOKEN__ = "__API_TOKEN__";</script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

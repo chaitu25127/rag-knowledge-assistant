@@ -1,6 +1,6 @@
-# Vercel backend
+# Vercel app
 
-A serverless version of the API. It keeps the same routes as `backend/`, but it has no torch and no local disk:
+A serverless version of the app. It serves the chat page and the API from one function, with no torch and no local disk:
 
 - Embeddings and reranking go to Cohere
 - Vectors live in Upstash Vector
@@ -44,7 +44,11 @@ MAX_UPLOAD_MB=4
 
 3. Redeploy. Vercel uses the root `main.py` and root `requirements.txt`.
 4. Open `https://your-project.vercel.app/health`. It should say `{"status":"ok","missing":[]}`.
-5. Open `/docs` to try upload and chat from the FastAPI page.
+5. Open `https://your-project.vercel.app/`. That is the chat UI. It is served by the same function as the API.
+
+The page is plain HTML, CSS and JavaScript in `static/`, so there is no second host. The browser uses the same origin for `/documents` and `/chat`, and the API token is injected into the page when it is served.
+
+If you set `API_TOKEN`, that token is visible in the page source. The UI is public either way, so the token only stops random scripts that do not load the page. Leave it unset if you do not want that tradeoff. `/docs` still works for testing the API directly.
 
 If you prefer, you can still set Root Directory to `vercel`. That folder has its own `requirements.txt`, and `main.py` here adjusts its import path so it works either way.
 
@@ -69,7 +73,7 @@ Put the values in `vercel/.env` first.
 
 ## Point the Streamlit UI at it
 
-Locally, set these where the UI runs:
+The Vercel page already serves a chat UI, so Streamlit is optional. If you still want the Streamlit version, set these where the UI runs:
 
 ```
 API_URL=https://your-project.vercel.app

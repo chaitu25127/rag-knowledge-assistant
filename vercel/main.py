@@ -9,8 +9,8 @@ from pathlib import Path
 # Works whether this file is imported as vercel.main or as a top-level module.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from fastapi import Depends, FastAPI, File, Header, HTTPException, UploadFile
-from fastapi.responses import StreamingResponse
+from fastapi import Depends, FastAPI, File, Header, HTTPException, Response, UploadFile
+from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
 
 import ai
 import config
@@ -20,6 +20,7 @@ from errors import UpstreamError
 from schemas import ChatRequest, ChatResponse, DocumentInfo, Source
 
 ALLOWED = {".pdf", ".csv", ".txt"}
+STATIC = Path(__file__).with_name("static")
 
 app = FastAPI(title="RAG Knowledge Assistant")
 
@@ -100,14 +101,36 @@ def retrieve(question, top_k):
     return ranked
 
 
-@app.get("/")
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
 def root():
+    page = (STATIC / "index.html").read_text(encoding="utf-8")
+    page = page.replace('"__API_TOKEN__"', json.dumps(config.API_TOKEN))
+    return HTMLResponse(page, headers={"Cache-Control": "no-store"})
+
+
+@app.get("/api", include_in_schema=False)
+def api_info():
     return {
         "service": "RAG Knowledge Assistant",
         "backend": "vercel",
         "docs": "/docs",
         "health": "/health",
     }
+
+
+@app.get("/static/styles.css", include_in_schema=False)
+def styles():
+    return FileResponse(STATIC / "styles.css", media_type="text/css")
+
+
+@app.get("/static/app.js", include_in_schema=False)
+def script():
+    return FileResponse(STATIC / "app.js", media_type="application/javascript")
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    return Response(status_code=204)
 
 
 @app.get("/health")
