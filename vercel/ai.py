@@ -2,10 +2,9 @@ import json
 
 import requests
 
-from config import CHAT_MODEL, COHERE_API_KEY, EMBED_MODEL, GROQ_API_KEY, RERANK_MODEL
+from config import CHAT_MODEL, GROQ_API_KEY
 from errors import UpstreamError
 
-COHERE_URL = "https://api.cohere.com"
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 
 SYSTEM = (
@@ -25,48 +24,6 @@ def _post(url, headers, payload, timeout=90):
     if response.status_code >= 400:
         raise UpstreamError(f"{response.status_code}: {response.text[:300]}")
     return response
-
-
-def embed(texts, input_type):
-    vectors = []
-    for start in range(0, len(texts), 64):
-        batch = texts[start : start + 64]
-        response = _post(
-            f"{COHERE_URL}/v2/embed",
-            {"Authorization": f"Bearer {COHERE_API_KEY}"},
-            {
-                "model": EMBED_MODEL,
-                "texts": batch,
-                "input_type": input_type,
-                "embedding_types": ["float"],
-            },
-        )
-        vectors.extend(response.json()["embeddings"]["float"])
-    return vectors
-
-
-def rerank(query, docs, top_n):
-    try:
-        response = _post(
-            f"{COHERE_URL}/v2/rerank",
-            {"Authorization": f"Bearer {COHERE_API_KEY}"},
-            {
-                "model": RERANK_MODEL,
-                "query": query,
-                "documents": [doc["text"] for doc in docs],
-                "top_n": top_n,
-            },
-        )
-        results = response.json().get("results", [])
-        ranked = [
-            (docs[item["index"]], float(item["relevance_score"]))
-            for item in results
-            if 0 <= item.get("index", -1) < len(docs)
-        ][:top_n]
-    except (UpstreamError, ValueError, KeyError, TypeError):
-        return None
-
-    return ranked or None
 
 
 def _messages(question, texts):

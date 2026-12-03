@@ -2,8 +2,8 @@
 
 A serverless version of the app. It serves the chat page and the API from one function, with no torch and no local disk:
 
-- Embeddings and reranking go to Cohere
-- Vectors live in Upstash Vector
+- Upstash Vector turns text into vectors and stores them
+- Groq writes the answer
 - Ingestion runs inside the upload request instead of a background task
 
 That keeps the bundle around 40 MB, well under Vercel's 500 MB limit.
@@ -11,18 +11,19 @@ That keeps the bundle around 40 MB, well under Vercel's 500 MB limit.
 ## What you need
 
 1. A Groq API key, same as the local app.
-2. A Cohere API key. The free trial covers embed and rerank.
-3. An Upstash Vector index.
+2. An Upstash Vector index with a hosted embedding model.
+
+No other service is needed.
 
 ## Create the index
 
 In the Upstash console, create a Vector index with:
 
-- Type: dense
-- Dimensions: 1024
+- Type: Dense
+- Embedding model: `openai/text-embedding-3-small`
 - Distance: cosine
 
-`embed-english-v3.0` returns 1024 numbers, so the index must match.
+Pick the model from the list when you create the index. Do not enter a custom dimension. The model sets the dimension and embeds both documents and questions, so the app does not call a separate embedding service.
 
 Copy the REST URL and REST token from the Connect panel.
 
@@ -35,7 +36,6 @@ The repo root is the entry point. `main.py` re-exports the FastAPI app from this
 
 ```
 GROQ_API_KEY=...
-COHERE_API_KEY=...
 UPSTASH_VECTOR_REST_URL=https://...
 UPSTASH_VECTOR_REST_TOKEN=...
 API_TOKEN=some-long-random-string
@@ -96,5 +96,5 @@ Community Cloud uses `frontend/requirements.txt`, so it never installs torch.
 - Request bodies are capped at 4.5 MB, so `MAX_UPLOAD_MB` defaults to 4.
 - Ingestion is synchronous. A very large PDF may hit the 300 second function limit.
 - Upstash is eventually consistent. A new document can take a second to show in `/documents`.
-- The free Upstash tier allows 10,000 queries and updates per day.
-- Cohere trial keys are rate limited. Uploading many large documents in a row can hit that.
+- The free Upstash tier allows 10,000 queries and 10,000 updates per day. The hosted embedding model counts against the same limits.
+- A long document uses one update per chunk, so a large upload can use a good part of the daily budget.

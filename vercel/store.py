@@ -28,16 +28,16 @@ def _request(path, payload):
     return body.get("result")
 
 
-def upsert(vectors):
-    if vectors:
-        _request("/upsert", vectors)
+def upsert(records):
+    if records:
+        _request("/upsert-data", records)
 
 
-def query(vector, top_k=12):
+def query(text, top_k=12):
     result = _request(
-        "/query",
+        "/query-data",
         {
-            "vector": vector,
+            "data": text,
             "topK": top_k,
             "includeMetadata": True,
             "includeData": True,

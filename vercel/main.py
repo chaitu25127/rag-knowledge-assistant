@@ -76,8 +76,7 @@ def to_sources(ranked, question):
 
 
 def retrieve(question, top_k):
-    vector = ai.embed([question], "search_query")[0]
-    hits = store.query(vector, top_k=12)
+    hits = store.query(question, top_k=max(top_k * 2, 8))
 
     docs = []
     for hit in hits:
@@ -92,13 +91,7 @@ def retrieve(question, top_k):
             }
         )
 
-    if not docs:
-        return []
-
-    ranked = ai.rerank(question, docs, top_k)
-    if not ranked:
-        ranked = [(doc, doc["score"]) for doc in docs[:top_k]]
-    return ranked
+    return [(doc, doc["score"]) for doc in docs[:top_k]]
 
 
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
@@ -179,9 +172,8 @@ def upload(file: UploadFile = File(...)):
     name_key = hashlib.sha256(filename.casefold().encode("utf-8")).hexdigest()[:16]
 
     try:
-        vectors = ai.embed([chunk for chunk, _ in pieces], "search_document")
         records = []
-        for index, ((chunk, page), vector) in enumerate(zip(pieces, vectors)):
+        for index, (chunk, page) in enumerate(pieces):
             meta = {
                 "doc_id": doc_id,
                 "filename": filename,
@@ -193,14 +185,13 @@ def upload(file: UploadFile = File(...)):
             records.append(
                 {
                     "id": f"{doc_id}-{index}",
-                    "vector": vector,
-                    "metadata": meta,
                     "data": chunk,
+                    "metadata": meta,
                 }
             )
 
-        for start in range(0, len(records), 100):
-            store.upsert(records[start : start + 100])
+        for start in range(0, len(records), 50):
+            store.upsert(records[start : start + 50])
     except UpstreamError as error:
         try:
             store.delete(f"doc_id = '{doc_id}'")

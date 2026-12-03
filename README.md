@@ -73,7 +73,7 @@ The simplest path is Vercel alone. One project serves the chat page and the API 
 2. Add the env vars listed in `vercel/README.md`.
 3. Redeploy and open `https://your-project.vercel.app/`.
 
-The repo root is the entry point. `main.py` exposes the FastAPI app from `vercel/main.py`, the root `requirements.txt` holds only the light serverless dependencies, and `vercel/static/` holds the page. The app uses Cohere for embeddings and reranking, Upstash for vectors, and Groq for answers.
+The repo root is the entry point. `main.py` exposes the FastAPI app from `vercel/main.py`, the root `requirements.txt` holds only the light serverless dependencies, and `vercel/static/` holds the page. The app uses Upstash Vector for embeddings and storage, and Groq for answers.
 
 The Streamlit UI still works if you prefer it. It needs a long-running server, so it goes on Streamlit Community Cloud:
 
