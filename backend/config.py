@@ -12,6 +12,8 @@ if not GROQ_API_KEY:
     raise ValueError("GROQ_API_KEY missing from .env")
 
 CHAT_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+# tool-routing model; defaults to CHAT_MODEL but can be a cheaper model
+ROUTER_MODEL = os.getenv("GROQ_ROUTER_MODEL", CHAT_MODEL)
 
 
 def get_groq_keys():

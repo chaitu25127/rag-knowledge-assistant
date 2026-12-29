@@ -13,6 +13,7 @@ also sent to LangSmith (via traceable) and Langfuse (via a span + scores).
 
 import json
 import math
+import os
 import shutil
 import time
 import warnings
@@ -47,6 +48,14 @@ REPORTS_DIR = ROOT / "reports"
 MODES = ["vector", "bm25", "hybrid", "hybrid_rerank"]
 TOP_K = 5
 METRIC_NAMES = ["context_precision", "context_recall", "faithfulness", "answer_relevancy"]
+
+# Free Groq quota cannot cover ~1,200 Ragas judge calls, so by default the
+# benchmark uses a local Ollama model (no quota). Set RAGAS_JUDGE_BACKEND=groq
+# to use the Groq model instead.
+JUDGE_BACKEND = os.getenv("RAGAS_JUDGE_BACKEND", "ollama").lower()
+OLLAMA_MODEL = os.getenv("RAGAS_OLLAMA_MODEL", "qwen2.5:3b")
+OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+RAGAS_MAX_WORKERS = int(os.getenv("RAGAS_MAX_WORKERS", "2"))
 
 
 def clean_number(value):
@@ -136,19 +145,60 @@ def mean_of(rows, key):
 
 
 ANSWER_LLM = None
+JUDGE_LLM = None
 
 
 def get_answer_llm():
     global ANSWER_LLM
     if ANSWER_LLM is None:
-        ANSWER_LLM = RotatingChatGroq(
-            build_chat_groq(
+        if JUDGE_BACKEND == "ollama":
+            from langchain_ollama import ChatOllama
+
+            ANSWER_LLM = ChatOllama(
+                model=OLLAMA_MODEL,
+                base_url=OLLAMA_BASE_URL,
                 temperature=0,
-                reasoning_effort="low",
-                max_tokens=300,
+                num_ctx=8192,
+                num_predict=256,
             )
-        )
+        else:
+            ANSWER_LLM = RotatingChatGroq(
+                build_chat_groq(
+                    temperature=0,
+                    reasoning_effort="low",
+                    max_tokens=300,
+                )
+            )
     return ANSWER_LLM
+
+
+def get_judge_llm():
+    """Ragas judge: local Ollama by default, Groq when configured."""
+    global JUDGE_LLM
+    if JUDGE_LLM is None:
+        if JUDGE_BACKEND == "ollama":
+            from langchain_ollama import ChatOllama
+
+            chat = ChatOllama(
+                model=OLLAMA_MODEL,
+                base_url=OLLAMA_BASE_URL,
+                temperature=0,
+                num_ctx=8192,
+                num_predict=512,
+                format="json",
+            )
+            JUDGE_LLM = LangchainLLMWrapper(chat)
+        else:
+            JUDGE_LLM = LangchainLLMWrapper(
+                RotatingChatGroq(build_chat_groq(temperature=0))
+            )
+    return JUDGE_LLM
+
+
+def judge_model_label():
+    if JUDGE_BACKEND == "ollama":
+        return f"ollama:{OLLAMA_MODEL}"
+    return CHAT_MODEL
 
 
 def generate_answer(question, contexts):
@@ -170,7 +220,7 @@ def generate_answer(question, contexts):
 
 
 def add_answers(rows):
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=max(1, RAGAS_MAX_WORKERS)) as pool:
         futures = [
             pool.submit(generate_answer, row["question"], row["contexts"]) for row in rows
         ]
@@ -208,7 +258,11 @@ def run_ragas(rows, judge_llm, judge_embeddings):
         embeddings=judge_embeddings,
         show_progress=True,
         raise_exceptions=False,
-        run_config=RunConfig(timeout=180, max_retries=6, max_workers=4),
+        run_config=RunConfig(
+            timeout=300,
+            max_retries=4,
+            max_workers=RAGAS_MAX_WORKERS,
+        ),
     )
     frame = result.to_pandas()
 
@@ -247,8 +301,9 @@ def write_markdown(report):
     )
     lines.append(f"- Questions: {report['metadata']['question_count']}")
     lines.append(f"- Top-k contexts: {report['metadata']['top_k']}")
-    lines.append(f"- Judge LLM: `{report['metadata']['judge_model']}`")
+    lines.append(f"- Judge LLM: `{report['metadata']['judge_model']}` ({report['metadata'].get('judge_backend', '')})")
     lines.append(f"- Answer LLM: `{report['metadata']['answer_model']}`")
+    lines.append(f"- Production chat model: `{report['metadata'].get('groq_model', CHAT_MODEL)}`")
     lines.append(f"- Ragas version: {report['metadata']['ragas_version']}")
     if report["metadata"].get("langsmith_run_id"):
         lines.append(f"- LangSmith run id: `{report['metadata']['langsmith_run_id']}`")
@@ -324,9 +379,7 @@ def run_benchmark():
 
     bundle = RetrieverBundle(vector_store, chunks, candidates=RETRIEVE_CANDIDATES)
 
-    judge_llm = LangchainLLMWrapper(
-        RotatingChatGroq(build_chat_groq(temperature=0))
-    )
+    judge_llm = get_judge_llm()
     judge_embeddings = LangchainEmbeddingsWrapper(get_embeddings())
 
     report = {
@@ -338,8 +391,11 @@ def run_benchmark():
             "candidate_k": RETRIEVE_CANDIDATES,
             "chunk_size": CHUNK_SIZE,
             "chunk_overlap": CHUNK_OVERLAP,
-            "judge_model": CHAT_MODEL,
-            "answer_model": CHAT_MODEL,
+            "judge_backend": JUDGE_BACKEND,
+            "judge_model": judge_model_label(),
+            "answer_model": judge_model_label(),
+            "groq_model": CHAT_MODEL,
+            "ragas_max_workers": RAGAS_MAX_WORKERS,
             "ragas_version": _package_version("ragas"),
             "langsmith_run_id": _current_langsmith_run_id(),
             "langfuse_trace_id": _current_langfuse_trace_id(),

@@ -16,9 +16,14 @@ from pathlib import Path
 
 warnings.filterwarnings("ignore")
 
+# On free Groq tiers the 120b daily quota is tiny, so the benchmark routes
+# tool selection through gpt-oss-20b (separate quota) while the final answer
+# is still written by gpt-oss-120b. The app default stays 120b for both.
+os.environ.setdefault("GROQ_ROUTER_MODEL", "openai/gpt-oss-20b")
+
 import backend.config  # noqa: E402  (must load before langchain imports)
 from backend.agent.graph import delete_agent_session, get_agent_graph, run_agent  # noqa: E402
-from backend.config import CHAT_MODEL, LANGSMITH_PROJECT, RETRIEVE_CANDIDATES  # noqa: E402
+from backend.config import CHAT_MODEL, LANGSMITH_PROJECT, RETRIEVE_CANDIDATES, ROUTER_MODEL  # noqa: E402
 from backend.observability import flush_traces, get_langfuse_client  # noqa: E402
 from backend.state import kb  # noqa: E402
 from langsmith import Client, get_current_run_tree, traceable  # noqa: E402
@@ -29,6 +34,25 @@ EVAL_DOC = ROOT / "data" / "uploads" / "northwind.txt"
 REPORTS_DIR = ROOT / "reports"
 TARGET_P50_MS = 1100.0
 TAG = "latency-benchmark"
+# Pause between runs so each run stays under the free-tier token limit
+# (8k tokens/minute). The pause happens outside the measured run time; the
+# per-run latency is the same `latency_ms` returned by /agent/chat.
+PACE_SECONDS = float(os.getenv("LATENCY_PACE_SECONDS", "9.0"))
+_last_run_at = 0.0
+
+
+def wait_for_slot():
+    global _last_run_at
+    if PACE_SECONDS <= 0:
+        _last_run_at = time.monotonic()
+        return 0.0
+    remaining = _last_run_at + PACE_SECONDS - time.monotonic()
+    waited = 0.0
+    if remaining > 0:
+        time.sleep(remaining)
+        waited = remaining
+    _last_run_at = time.monotonic()
+    return round(waited, 2)
 
 WARMUP_QUESTIONS = [
     "Who approves refunds above 250 dollars?",
@@ -45,6 +69,8 @@ def traced_agent_run(question, session_id, index, question_id):
                 "benchmark": "latency-37",
                 "run_index": index,
                 "question_id": question_id,
+                "router_model": ROUTER_MODEL,
+                "answer_model": CHAT_MODEL,
             }
         )
     result = run_agent(
@@ -54,6 +80,8 @@ def traced_agent_run(question, session_id, index, question_id):
             "benchmark": "latency-37",
             "run_index": index,
             "question_id": question_id,
+            "router_model": ROUTER_MODEL,
+            "answer_model": CHAT_MODEL,
         },
         tags=[TAG],
         run_name=f"latency-agent-{index:02d}",
@@ -90,6 +118,7 @@ def ensure_sample_index():
 def run_warmups(stamp):
     print("Warming up agent, models and Groq connection...", flush=True)
     for index, question in enumerate(WARMUP_QUESTIONS, 1):
+        wait_for_slot()
         session_id = f"warmup-{stamp}-{index}"
         try:
             result = run_agent(
@@ -110,10 +139,15 @@ def write_markdown(report):
     lines.append("")
     lines.append(f"Generated: {report['metadata']['timestamp']}")
     lines.append("")
-    lines.append(f"- Model: `{report['metadata']['model']}`")
+    lines.append(f"- Router model: `{report['metadata'].get('router_model', report['metadata']['model'])}`")
+    lines.append(f"- Answer model: `{report['metadata'].get('answer_model', report['metadata']['model'])}`")
     lines.append(f"- Runs: {summary['run_count']}")
     lines.append(f"- Workload: 37 document questions through the full LangGraph agent")
     lines.append(f"- Target p50: <= {report['metadata']['target_p50_ms']} ms")
+    lines.append(
+        f"- Pacing between runs: {report['metadata'].get('paced_seconds', 0)} s "
+        "(to stay under the free-tier tokens-per-minute limit; pacing wait is not included in latency)"
+    )
     lines.append("")
     lines.append("## Summary")
     lines.append("")
@@ -174,6 +208,7 @@ def main():
     for index, item in enumerate(questions, 1):
         question = item["question"]
         session_id = f"lat-{stamp}-{index:02d}"
+        waited = wait_for_slot()
         wall_start = time.perf_counter()
 
         if client is not None:
@@ -218,6 +253,7 @@ def main():
         result["question"] = question
         result["gold_chunk"] = item["gold_chunk"]
         result["wall_ms"] = wall_ms
+        result["pacing_wait_seconds"] = waited
         runs.append(result)
 
         try:
@@ -274,6 +310,9 @@ def main():
             "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "started_at": started_at.isoformat(timespec="seconds"),
             "model": CHAT_MODEL,
+            "router_model": ROUTER_MODEL,
+            "answer_model": CHAT_MODEL,
+            "paced_seconds": PACE_SECONDS,
             "retrieve_candidates": RETRIEVE_CANDIDATES,
             "langsmith_project": LANGSMITH_PROJECT,
             "langsmith_verified_runs": verified,

@@ -7,6 +7,7 @@ from langgraph.prebuilt import ToolNode
 
 from backend import memory
 from backend.agent.prompts import SYSTEM_PROMPT
+from backend.config import CHAT_MODEL, ROUTER_MODEL
 from backend.llm import RotatingChatGroq, build_chat_groq
 from backend.observability import agent_callbacks
 from backend.tools import get_tools
@@ -42,8 +43,17 @@ def build_agent_graph(checkpointer):
     tools = get_tools()
     # rotation spreads requests across every Groq key and falls back on 429;
     # reasoning_effort is low and max_tokens small to keep latency down.
-    agent_llm = RotatingChatGroq(
+    router_llm = RotatingChatGroq(
         build_chat_groq(
+            model=ROUTER_MODEL,
+            temperature=0,
+            reasoning_effort="low",
+            max_tokens=250,
+        )
+    ).bind_tools(tools)
+    answer_llm = RotatingChatGroq(
+        build_chat_groq(
+            model=CHAT_MODEL,
             temperature=0,
             reasoning_effort="low",
             max_tokens=250,
@@ -54,7 +64,11 @@ def build_agent_graph(checkpointer):
     def call_model(state):
         history = state["messages"][-MAX_HISTORY_MESSAGES:]
         messages = [SystemMessage(content=SYSTEM_PROMPT)] + list(history)
-        response = agent_llm.invoke(messages)
+        # first call picks a tool; after tool output the answer model replies
+        if history and isinstance(history[-1], HumanMessage):
+            response = router_llm.invoke(messages)
+        else:
+            response = answer_llm.invoke(messages)
         return {"messages": [response]}
 
     def next_step(state):
