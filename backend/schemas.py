@@ -23,3 +23,36 @@ class DocumentInfo(BaseModel):
     filename: str
     chunks: int
     status: str
+
+
+class AgentChatRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=2000)
+    session_id: str | None = Field(default=None, max_length=64)
+
+
+class AgentChatResponse(BaseModel):
+    answer: str
+    session_id: str
+    sources: list[Source] = Field(default_factory=list)
+    tools_used: list[str] = Field(default_factory=list)
+    latency_ms: float
+
+
+class SessionInfo(BaseModel):
+    session_id: str
+    title: str
+    created_at: str
+    updated_at: str
+
+
+class SessionMessage(BaseModel):
+    role: str
+    content: str
+    tools_used: list[str] = Field(default_factory=list)
+    sources: list[Source] = Field(default_factory=list)
+
+
+class SessionDetail(BaseModel):
+    session_id: str
+    title: str
+    messages: list[SessionMessage] = Field(default_factory=list)

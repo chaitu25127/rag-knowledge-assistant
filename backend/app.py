@@ -6,8 +6,26 @@ from pathlib import Path
 from fastapi import BackgroundTasks, Depends, FastAPI, File, Header, HTTPException, UploadFile
 from fastapi.responses import StreamingResponse
 
+from backend import memory
+from backend.agent.graph import (
+    delete_agent_session,
+    get_agent_graph,
+    get_session_messages,
+    run_agent,
+)
 from backend.config import API_TOKEN, MAX_UPLOAD_MB, UPLOAD_DIR
-from backend.schemas import ChatRequest, ChatResponse, DocumentInfo, Source
+from backend.observability import tracing_status
+from backend.schemas import (
+    AgentChatRequest,
+    AgentChatResponse,
+    ChatRequest,
+    ChatResponse,
+    DocumentInfo,
+    SessionDetail,
+    SessionInfo,
+    SessionMessage,
+    Source,
+)
 from backend.services.generate import generate_answer, stream_answer
 from backend.services.sources import scored_to_sources
 from backend.state import kb
@@ -18,6 +36,13 @@ ALLOWED = {".pdf", ".csv", ".txt"}
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     kb.open()
+    get_agent_graph()
+    # load the reranker and embedding models before the first question arrives
+    if kb.bundle:
+        try:
+            kb.retrieve("warmup", top_k=1)
+        except Exception:
+            pass
     yield
 
 
@@ -59,6 +84,7 @@ def health():
         "status": "ok",
         "documents": len(kb.documents()),
         "ready": kb.retriever is not None,
+        "tracing": tracing_status(),
     }
 
 
@@ -87,6 +113,39 @@ def upload(tasks: BackgroundTasks, file: UploadFile = File(...)):
 def delete_document(doc_id: str):
     kb.remove(doc_id)
     return {"deleted": doc_id}
+
+
+@app.post("/agent/chat", response_model=AgentChatResponse, dependencies=[auth])
+def agent_chat(request: AgentChatRequest):
+    try:
+        result = run_agent(request.question, session_id=request.session_id)
+    except Exception as error:
+        raise HTTPException(status_code=502, detail=f"Agent request failed: {error}") from error
+    return AgentChatResponse(**result)
+
+
+@app.get("/sessions", response_model=list[SessionInfo], dependencies=[auth])
+def list_sessions():
+    return memory.list_sessions()
+
+
+@app.get("/sessions/{session_id}/messages", response_model=SessionDetail, dependencies=[auth])
+def session_messages(session_id: str):
+    sessions = {row["session_id"]: row for row in memory.list_sessions()}
+    if session_id not in sessions:
+        raise HTTPException(status_code=404, detail="session not found")
+    turns = [SessionMessage(**turn) for turn in get_session_messages(session_id)]
+    return SessionDetail(
+        session_id=session_id,
+        title=sessions[session_id]["title"],
+        messages=turns,
+    )
+
+
+@app.delete("/sessions/{session_id}", dependencies=[auth])
+def delete_session(session_id: str):
+    delete_agent_session(session_id)
+    return {"deleted": session_id}
 
 
 @app.post("/chat", response_model=ChatResponse, dependencies=[auth])
