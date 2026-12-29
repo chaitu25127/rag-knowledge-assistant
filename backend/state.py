@@ -7,13 +7,14 @@ from backend.config import CHROMA_DIR, UPLOAD_DIR
 from backend.services.chunking import chunk_documents
 from backend.services.embeddings import get_embeddings
 from backend.services.loaders import load_document
-from backend.services.store import build_bm25, build_retriever
+from backend.services.retrieval import RetrieverBundle
 
 
 class KnowledgeBase:
     def __init__(self):
         self.vector_store = None
         self.retriever = None
+        self.bundle = None
         self.pending = {}
         self.lock = threading.Lock()
 
@@ -32,8 +33,10 @@ class KnowledgeBase:
             for text, meta in zip(data["documents"], data["metadatas"])
         ]
         if docs:
-            self.retriever = build_retriever(self.vector_store, build_bm25(docs))
+            self.bundle = RetrieverBundle(self.vector_store, docs)
+            self.retriever = self.bundle.hybrid
         else:
+            self.bundle = None
             self.retriever = None
 
     def documents(self):
@@ -112,6 +115,12 @@ class KnowledgeBase:
         if not self.retriever:
             return []
         return self.retriever.invoke(query)
+
+    def retrieve(self, query, top_k=5, mode="hybrid_rerank"):
+        """Return (document, score) pairs using the chosen retrieval mode."""
+        if not self.bundle:
+            return []
+        return self.bundle.search(query, mode=mode, top_k=top_k)
 
 
 kb = KnowledgeBase()

@@ -3,7 +3,7 @@ from functools import lru_cache
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_groq import ChatGroq
 
-from backend.config import GROQ_API_KEY
+from backend.config import CHAT_MODEL, GROQ_API_KEY
 
 PROMPT = ChatPromptTemplate.from_messages(
     [
@@ -11,6 +11,7 @@ PROMPT = ChatPromptTemplate.from_messages(
             "system",
             "You are a helpful assistant that answers questions based on the provided context.\n"
             "If the answer is not present in the context, say you don't know.\n"
+            "Keep the answer short and clear.\n"
             "Context: {context}",
         ),
         ("human", "{question}"),
@@ -20,7 +21,13 @@ PROMPT = ChatPromptTemplate.from_messages(
 
 @lru_cache(maxsize=1)
 def get_llm():
-    return ChatGroq(model="openai/gpt-oss-20b", temperature=0, api_key=GROQ_API_KEY)
+    return ChatGroq(
+        model=CHAT_MODEL,
+        temperature=0,
+        api_key=GROQ_API_KEY,
+        reasoning_effort="low",
+        max_tokens=500,
+    )
 
 
 def generate_answer(query, documents):
