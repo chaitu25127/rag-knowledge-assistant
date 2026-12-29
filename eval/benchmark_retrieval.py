@@ -1,0 +1,463 @@
+"""Retrieval benchmark: vector vs bm25 vs hybrid vs hybrid+rerank.
+
+Runs 37 labeled questions from eval/gold_set.json against a fresh Chroma
+index of the Northwind handbook and reports:
+
+- labeled retrieval metrics (recall@k, MRR, rank-aware precision)
+- Ragas metrics judged by Groq gpt-oss-120b:
+  context_precision, context_recall, faithfulness, answer_relevancy
+
+Reports are written to reports/retrieval_benchmark.json and .md. The run is
+also sent to LangSmith (via traceable) and Langfuse (via a span + scores).
+"""
+
+import json
+import math
+import shutil
+import time
+import warnings
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from pathlib import Path
+
+warnings.filterwarnings("ignore")
+
+import backend.config  # noqa: E402  (must load before langchain imports)
+from backend.config import CHAT_MODEL, CHUNK_OVERLAP, CHUNK_SIZE, GROQ_API_KEY, RETRIEVE_CANDIDATES  # noqa: E402
+from backend.observability import flush_traces, get_langfuse_client  # noqa: E402
+from backend.services.chunking import chunk_documents  # noqa: E402
+from backend.services.embeddings import get_embeddings  # noqa: E402
+from backend.services.loaders import load_document  # noqa: E402
+from backend.services.retrieval import RetrieverBundle  # noqa: E402
+from backend.services.store import build_vector_store  # noqa: E402
+from langchain_core.messages import HumanMessage, SystemMessage  # noqa: E402
+from langchain_groq import ChatGroq  # noqa: E402
+from langsmith import traceable  # noqa: E402
+from ragas import EvaluationDataset, RunConfig, evaluate  # noqa: E402
+from ragas.embeddings import LangchainEmbeddingsWrapper  # noqa: E402
+from ragas.llms import LangchainLLMWrapper  # noqa: E402
+from ragas.metrics import ContextPrecision, ContextRecall, Faithfulness, ResponseRelevancy  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+GOLD_PATH = ROOT / "eval" / "gold_set.json"
+EVAL_DOC = ROOT / "data" / "uploads" / "northwind.txt"
+EVAL_CHROMA_ROOT = ROOT / "data" / "eval_chroma"
+REPORTS_DIR = ROOT / "reports"
+
+MODES = ["vector", "bm25", "hybrid", "hybrid_rerank"]
+TOP_K = 5
+METRIC_NAMES = ["context_precision", "context_recall", "faithfulness", "answer_relevancy"]
+
+
+def clean_number(value):
+    if value is None:
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    if math.isnan(number):
+        return None
+    return round(number, 4)
+
+
+def load_gold_set():
+    with GOLD_PATH.open(encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def build_eval_index():
+    # A fresh folder per run avoids Windows file locks on the old Chroma
+    # files and guarantees the benchmark always starts from a clean index.
+    EVAL_CHROMA_ROOT.mkdir(parents=True, exist_ok=True)
+    run_dir = EVAL_CHROMA_ROOT / datetime.now().strftime("run_%Y%m%d_%H%M%S_%f")
+
+    docs = load_document(str(EVAL_DOC))
+    chunks = chunk_documents(docs)
+    for index, chunk in enumerate(chunks):
+        chunk.metadata.update(
+            {"doc_id": "eval-northwind", "filename": "northwind.txt", "chunk": index}
+        )
+
+    vector_store = build_vector_store(chunks, persist_directory=str(run_dir))
+    return vector_store, chunks
+
+
+def check_gold_labels(questions, chunks):
+    for item in questions:
+        gold = item["gold_chunk"]
+        if gold < 0 or gold >= len(chunks):
+            raise ValueError(f"bad gold chunk for question {item['id']}")
+        fact = item["gold_fact"].lower()
+        if fact not in chunks[gold].page_content.lower():
+            raise ValueError(
+                f"gold fact {item['gold_fact']!r} not in chunk {gold} for question {item['id']}"
+            )
+
+
+def retrieve_rows(bundle, questions, mode):
+    rows = []
+    for item in questions:
+        scored = bundle.search(item["question"], mode=mode, top_k=TOP_K)
+        docs = [doc for doc, _ in scored]
+        contexts = [doc.page_content.strip() for doc in docs]
+        chunk_ids = [doc.metadata.get("chunk") for doc in docs]
+
+        rank = None
+        for position, chunk_id in enumerate(chunk_ids, 1):
+            if chunk_id == item["gold_chunk"]:
+                rank = position
+                break
+
+        hit = rank is not None
+        rows.append(
+            {
+                "id": item["id"],
+                "question": item["question"],
+                "reference": item["reference"],
+                "gold_chunk": item["gold_chunk"],
+                "chunk_ids": chunk_ids,
+                "contexts": contexts,
+                "rank": rank,
+                "hit": hit,
+                "recall_at_k": 1.0 if hit else 0.0,
+                "precision_at_k": (1.0 / len(contexts)) if (hit and contexts) else 0.0,
+                "mrr": (1.0 / rank) if hit else 0.0,
+                "rank_precision": (1.0 / rank) if hit else 0.0,
+            }
+        )
+    return rows
+
+
+def mean_of(rows, key):
+    if not rows:
+        return None
+    return round(sum(row[key] for row in rows) / len(rows), 4)
+
+
+def generate_answer(question, contexts):
+    """Write an answer from the retrieved contexts using the same LLM."""
+    context_text = "\n\n".join(contexts) if contexts else "(no context)"
+    messages = [
+        SystemMessage(
+            content=(
+                "Answer the question using only the context below. "
+                "If the answer is not in the context, say you don't know. "
+                "Keep the answer short.\n\nContext:\n" + context_text
+            )
+        ),
+        HumanMessage(content=question),
+    ]
+    response = ChatGroq(
+        model=CHAT_MODEL,
+        temperature=0,
+        api_key=GROQ_API_KEY,
+        reasoning_effort="low",
+        max_tokens=300,
+    ).invoke(messages)
+    text = response.content if isinstance(response.content, str) else str(response.content)
+    return text.strip() or "I don't know."
+
+
+def add_answers(rows):
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures = [
+            pool.submit(generate_answer, row["question"], row["contexts"]) for row in rows
+        ]
+        for row, future in zip(rows, futures):
+            try:
+                row["answer"] = future.result()
+            except Exception as error:
+                row["answer"] = f"I don't know. (generation failed: {error})"
+    return rows
+
+
+def run_ragas(rows, judge_llm, judge_embeddings):
+    dataset_rows = []
+    for row in rows:
+        dataset_rows.append(
+            {
+                "user_input": row["question"],
+                "retrieved_contexts": row["contexts"],
+                "response": row["answer"],
+                "reference": row["reference"],
+            }
+        )
+
+    dataset = EvaluationDataset.from_list(dataset_rows)
+    metrics = [
+        ContextPrecision(),
+        ContextRecall(),
+        Faithfulness(),
+        ResponseRelevancy(strictness=1),
+    ]
+    result = evaluate(
+        dataset,
+        metrics=metrics,
+        llm=judge_llm,
+        embeddings=judge_embeddings,
+        show_progress=True,
+        raise_exceptions=False,
+        run_config=RunConfig(timeout=180, max_retries=6, max_workers=4),
+    )
+    frame = result.to_pandas()
+
+    summary = {}
+    for name in METRIC_NAMES:
+        if name not in frame.columns:
+            summary[name] = None
+            summary[name + "_judged"] = 0
+            continue
+        values = [clean_number(value) for value in frame[name].tolist()]
+        values = [value for value in values if value is not None]
+        summary[name] = round(sum(values) / len(values), 4) if values else None
+        summary[name + "_judged"] = len(values)
+
+    per_question = []
+    for index, row in enumerate(rows):
+        entry = {"id": row["id"], "question": row["question"], "answer": row["answer"]}
+        if index < len(frame):
+            frame_row = frame.iloc[index]
+            for name in METRIC_NAMES:
+                entry[name] = clean_number(frame_row.get(name))
+        per_question.append(entry)
+
+    return summary, per_question
+
+
+def write_markdown(report):
+    lines = []
+    lines.append("# Retrieval benchmark proof")
+    lines.append("")
+    lines.append(f"Generated: {report['metadata']['timestamp']}")
+    lines.append("")
+    lines.append(
+        f"- Document: `northwind.txt` ({report['metadata']['chunk_count']} chunks, "
+        f"chunk size {CHUNK_SIZE}, overlap {CHUNK_OVERLAP})"
+    )
+    lines.append(f"- Questions: {report['metadata']['question_count']}")
+    lines.append(f"- Top-k contexts: {report['metadata']['top_k']}")
+    lines.append(f"- Judge LLM: `{report['metadata']['judge_model']}`")
+    lines.append(f"- Answer LLM: `{report['metadata']['answer_model']}`")
+    lines.append(f"- Ragas version: {report['metadata']['ragas_version']}")
+    if report["metadata"].get("langsmith_run_id"):
+        lines.append(f"- LangSmith run id: `{report['metadata']['langsmith_run_id']}`")
+    if report["metadata"].get("langfuse_trace_id"):
+        lines.append(f"- Langfuse trace id: `{report['metadata']['langfuse_trace_id']}`")
+    lines.append("")
+    lines.append("## Metrics by retrieval configuration")
+    lines.append("")
+    lines.append(
+        "| Config | Ragas context precision | Ragas context recall | Faithfulness | Answer relevancy | Recall@k | MRR | Rank precision |"
+    )
+    lines.append("|---|---|---|---|---|---|---|---|")
+
+    for mode in MODES:
+        item = report["configs"][mode]
+        lines.append(
+            "| {mode} | {cp} | {cr} | {fa} | {ar} | {rec} | {mrr} | {rp} |".format(
+                mode=mode,
+                cp=item["ragas"].get("context_precision"),
+                cr=item["ragas"].get("context_recall"),
+                fa=item["ragas"].get("faithfulness"),
+                ar=item["ragas"].get("answer_relevancy"),
+                rec=item["labeled"].get("recall_at_k"),
+                mrr=item["labeled"].get("mrr"),
+                rp=item["labeled"].get("rank_precision"),
+            )
+        )
+
+    lines.append("")
+    lines.append("## Proof summary")
+    lines.append("")
+    baseline = report["configs"]["vector"]
+    final = report["configs"]["hybrid_rerank"]
+    lines.append(
+        f"- Vector-only baseline Ragas context precision: **{baseline['ragas'].get('context_precision')}**"
+    )
+    lines.append(
+        f"- Hybrid + rerank Ragas context precision: **{final['ragas'].get('context_precision')}**"
+    )
+    lines.append(
+        f"- Vector-only baseline Ragas context recall: **{baseline['ragas'].get('context_recall')}**"
+    )
+    lines.append(
+        f"- Hybrid + rerank Ragas context recall: **{final['ragas'].get('context_recall')}**"
+    )
+    lines.append(
+        f"- Vector-only baseline labeled recall@k: **{baseline['labeled'].get('recall_at_k')}**"
+    )
+    lines.append(
+        f"- Hybrid + rerank labeled recall@k: **{final['labeled'].get('recall_at_k')}**"
+    )
+    lines.append("")
+    lines.append(
+        "Labeled metrics use the hand-labeled gold chunk for each question. "
+        "Rank precision is 1/rank of the gold chunk, which matches Ragas context "
+        "precision when there is one gold chunk per question."
+    )
+    lines.append("")
+
+    (REPORTS_DIR / "retrieval_benchmark.md").write_text("\n".join(lines), encoding="utf-8")
+
+
+@traceable(name="ragas-retrieval-benchmark", run_type="chain", tags=["benchmark", "retrieval", "ragas"])
+def run_benchmark():
+    started = time.time()
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    questions = load_gold_set()
+
+    print("Building evaluation index...", flush=True)
+    vector_store, chunks = build_eval_index()
+    check_gold_labels(questions, chunks)
+    print(f"Chunks: {len(chunks)}, questions: {len(questions)}", flush=True)
+
+    bundle = RetrieverBundle(vector_store, chunks, candidates=RETRIEVE_CANDIDATES)
+
+    judge_llm = LangchainLLMWrapper(
+        ChatGroq(model=CHAT_MODEL, temperature=0, api_key=GROQ_API_KEY)
+    )
+    judge_embeddings = LangchainEmbeddingsWrapper(get_embeddings())
+
+    report = {
+        "metadata": {
+            "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "chunk_count": len(chunks),
+            "question_count": len(questions),
+            "top_k": TOP_K,
+            "candidate_k": RETRIEVE_CANDIDATES,
+            "chunk_size": CHUNK_SIZE,
+            "chunk_overlap": CHUNK_OVERLAP,
+            "judge_model": CHAT_MODEL,
+            "answer_model": CHAT_MODEL,
+            "ragas_version": _package_version("ragas"),
+            "langsmith_run_id": _current_langsmith_run_id(),
+            "langfuse_trace_id": _current_langfuse_trace_id(),
+        },
+        "configs": {},
+    }
+
+    for mode in MODES:
+        print(f"\n=== Mode: {mode} ===", flush=True)
+        mode_started = time.time()
+        rows = retrieve_rows(bundle, questions, mode)
+
+        labeled = {
+            "recall_at_k": mean_of(rows, "recall_at_k"),
+            "precision_at_k": mean_of(rows, "precision_at_k"),
+            "mrr": mean_of(rows, "mrr"),
+            "rank_precision": mean_of(rows, "rank_precision"),
+            "hit_count": sum(1 for row in rows if row["hit"]),
+            "question_count": len(rows),
+        }
+        print("labeled:", labeled, flush=True)
+
+        print("generating answers...", flush=True)
+        add_answers(rows)
+
+        print("running Ragas...", flush=True)
+        ragas_summary, per_question = run_ragas(rows, judge_llm, judge_embeddings)
+        print("ragas:", ragas_summary, flush=True)
+
+        stored_rows = []
+        for row in rows:
+            stored_rows.append(
+                {
+                    "id": row["id"],
+                    "question": row["question"],
+                    "reference": row["reference"],
+                    "answer": row["answer"],
+                    "gold_chunk": row["gold_chunk"],
+                    "chunk_ids": row["chunk_ids"],
+                    "rank": row["rank"],
+                    "recall_at_k": row["recall_at_k"],
+                    "precision_at_k": row["precision_at_k"],
+                    "mrr": row["mrr"],
+                    "rank_precision": row["rank_precision"],
+                }
+            )
+
+        report["configs"][mode] = {
+            "labeled": labeled,
+            "ragas": ragas_summary,
+            "ragas_per_question": per_question,
+            "retrieval_rows": stored_rows,
+            "elapsed_seconds": round(time.time() - mode_started, 2),
+        }
+
+        # write partial report after each mode so progress is visible
+        (REPORTS_DIR / "retrieval_benchmark.json").write_text(
+            json.dumps(report, indent=2), encoding="utf-8"
+        )
+
+    report["metadata"]["elapsed_seconds"] = round(time.time() - started, 2)
+    (REPORTS_DIR / "retrieval_benchmark.json").write_text(
+        json.dumps(report, indent=2), encoding="utf-8"
+    )
+    write_markdown(report)
+    print("\nDone. Report written to reports/retrieval_benchmark.md", flush=True)
+    return {
+        "vector_context_precision": report["configs"]["vector"]["ragas"].get("context_precision"),
+        "hybrid_rerank_context_precision": report["configs"]["hybrid_rerank"]["ragas"].get("context_precision"),
+        "vector_context_recall": report["configs"]["vector"]["ragas"].get("context_recall"),
+        "hybrid_rerank_context_recall": report["configs"]["hybrid_rerank"]["ragas"].get("context_recall"),
+    }
+
+
+def _package_version(name):
+    import importlib.metadata
+
+    try:
+        return importlib.metadata.version(name)
+    except Exception:
+        return "unknown"
+
+
+def _current_langsmith_run_id():
+    try:
+        from langsmith import get_current_run_tree
+
+        tree = get_current_run_tree()
+        return str(tree.id) if tree else None
+    except Exception:
+        return None
+
+
+def _current_langfuse_trace_id():
+    try:
+        client = get_langfuse_client()
+        if client is None:
+            return None
+        return client.get_current_trace_id()
+    except Exception:
+        return None
+
+
+def main():
+    client = get_langfuse_client()
+    if client is None:
+        summary = run_benchmark()
+    else:
+        with client.start_as_current_observation(
+            name="ragas-retrieval-benchmark",
+            as_type="span",
+            input={"modes": MODES, "top_k": TOP_K},
+        ) as span:
+            summary = run_benchmark()
+            span.update(output=summary)
+            trace_id = client.get_current_trace_id()
+            if trace_id:
+                for name, value in summary.items():
+                    if value is not None:
+                        client.create_score(
+                            name=name,
+                            value=float(value),
+                            trace_id=trace_id,
+                            comment="Ragas retrieval benchmark summary",
+                        )
+            flush_traces()
+    print("Summary:", summary, flush=True)
+
+
+if __name__ == "__main__":
+    main()
