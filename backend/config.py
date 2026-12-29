@@ -13,6 +13,23 @@ if not GROQ_API_KEY:
 
 CHAT_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 
+
+def get_groq_keys():
+    """Return the primary key plus any numbered extra keys.
+
+    Groq limits are per key/model, so adding GROQ_API_KEY_2, GROQ_API_KEY_3
+    lets the agent rotate requests and stay under the request limits.
+    """
+    keys = []
+    primary = os.getenv("GROQ_API_KEY", "")
+    if primary:
+        keys.append(primary)
+    for index in range(2, 11):
+        value = os.getenv(f"GROQ_API_KEY_{index}", "")
+        if value and value not in keys:
+            keys.append(value)
+    return keys
+
 # optional shared secret; when set, every API call must send it
 API_TOKEN = os.getenv("API_TOKEN", "")
 
