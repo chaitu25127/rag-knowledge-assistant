@@ -16,6 +16,7 @@ import json
 import math
 import os
 import shutil
+import sys
 import time
 import warnings
 from concurrent.futures import ThreadPoolExecutor
@@ -390,10 +391,20 @@ def write_markdown(report):
 
 
 @traceable(name="ragas-retrieval-benchmark", run_type="chain", tags=["benchmark", "retrieval", "ragas"])
-def run_benchmark():
+def run_benchmark(resume=False):
     started = time.time()
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     questions = load_gold_set()
+
+    report_path = REPORTS_DIR / "retrieval_benchmark.json"
+    previous = None
+    if resume and report_path.exists():
+        previous = json.loads(report_path.read_text(encoding="utf-8"))
+        print(
+            "Resuming from existing report; finished modes: "
+            + ", ".join(previous.get("configs", {}).keys()),
+            flush=True,
+        )
 
     print("Building evaluation index...", flush=True)
     vector_store, chunks = build_eval_index()
@@ -426,7 +437,18 @@ def run_benchmark():
         "configs": {},
     }
 
+    previous_configs = (previous or {}).get("configs", {})
     for mode in MODES:
+        existing = previous_configs.get(mode)
+        if (
+            existing
+            and existing.get("labeled", {}).get("question_count") == len(questions)
+            and all(name in existing.get("ragas", {}) for name in METRIC_NAMES)
+        ):
+            print(f"\n=== Mode: {mode} (kept from previous report) ===", flush=True)
+            report["configs"][mode] = existing
+            continue
+
         print(f"\n=== Mode: {mode} ===", flush=True)
         mode_started = time.time()
         rows = retrieve_rows(bundle, questions, mode)
@@ -475,14 +497,10 @@ def run_benchmark():
         }
 
         # write partial report after each mode so progress is visible
-        (REPORTS_DIR / "retrieval_benchmark.json").write_text(
-            json.dumps(report, indent=2), encoding="utf-8"
-        )
+        report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
 
     report["metadata"]["elapsed_seconds"] = round(time.time() - started, 2)
-    (REPORTS_DIR / "retrieval_benchmark.json").write_text(
-        json.dumps(report, indent=2), encoding="utf-8"
-    )
+    report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     write_markdown(report)
     print("\nDone. Report written to reports/retrieval_benchmark.md", flush=True)
     return {
@@ -523,16 +541,17 @@ def _current_langfuse_trace_id():
 
 
 def main():
+    resume = "--resume" in sys.argv
     client = get_langfuse_client()
     if client is None:
-        summary = run_benchmark()
+        summary = run_benchmark(resume=resume)
     else:
         with client.start_as_current_observation(
             name="ragas-retrieval-benchmark",
             as_type="span",
-            input={"modes": MODES, "top_k": TOP_K},
+            input={"modes": MODES, "top_k": TOP_K, "resume": resume},
         ) as span:
-            summary = run_benchmark()
+            summary = run_benchmark(resume=resume)
             span.update(output=summary)
             trace_id = client.get_current_trace_id()
             if trace_id:
