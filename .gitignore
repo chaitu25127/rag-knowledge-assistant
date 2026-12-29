@@ -15,6 +15,7 @@ data/uploads/
 
 # Local runtime data
 data/memory.sqlite
+data/memory.sqlite-*
 data/eval_chroma/
 eval/.cache/
 
