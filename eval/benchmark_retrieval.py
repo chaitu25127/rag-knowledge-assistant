@@ -23,7 +23,8 @@ from pathlib import Path
 warnings.filterwarnings("ignore")
 
 import backend.config  # noqa: E402  (must load before langchain imports)
-from backend.config import CHAT_MODEL, CHUNK_OVERLAP, CHUNK_SIZE, GROQ_API_KEY, RETRIEVE_CANDIDATES  # noqa: E402
+from backend.config import CHAT_MODEL, CHUNK_OVERLAP, CHUNK_SIZE, RETRIEVE_CANDIDATES  # noqa: E402
+from backend.llm import RotatingChatGroq, build_chat_groq  # noqa: E402
 from backend.observability import flush_traces, get_langfuse_client  # noqa: E402
 from backend.services.chunking import chunk_documents  # noqa: E402
 from backend.services.embeddings import get_embeddings  # noqa: E402
@@ -31,7 +32,6 @@ from backend.services.loaders import load_document  # noqa: E402
 from backend.services.retrieval import RetrieverBundle  # noqa: E402
 from backend.services.store import build_vector_store  # noqa: E402
 from langchain_core.messages import HumanMessage, SystemMessage  # noqa: E402
-from langchain_groq import ChatGroq  # noqa: E402
 from langsmith import traceable  # noqa: E402
 from ragas import EvaluationDataset, RunConfig, evaluate  # noqa: E402
 from ragas.embeddings import LangchainEmbeddingsWrapper  # noqa: E402
@@ -135,6 +135,22 @@ def mean_of(rows, key):
     return round(sum(row[key] for row in rows) / len(rows), 4)
 
 
+ANSWER_LLM = None
+
+
+def get_answer_llm():
+    global ANSWER_LLM
+    if ANSWER_LLM is None:
+        ANSWER_LLM = RotatingChatGroq(
+            build_chat_groq(
+                temperature=0,
+                reasoning_effort="low",
+                max_tokens=300,
+            )
+        )
+    return ANSWER_LLM
+
+
 def generate_answer(question, contexts):
     """Write an answer from the retrieved contexts using the same LLM."""
     context_text = "\n\n".join(contexts) if contexts else "(no context)"
@@ -148,13 +164,7 @@ def generate_answer(question, contexts):
         ),
         HumanMessage(content=question),
     ]
-    response = ChatGroq(
-        model=CHAT_MODEL,
-        temperature=0,
-        api_key=GROQ_API_KEY,
-        reasoning_effort="low",
-        max_tokens=300,
-    ).invoke(messages)
+    response = get_answer_llm().invoke(messages)
     text = response.content if isinstance(response.content, str) else str(response.content)
     return text.strip() or "I don't know."
 
@@ -315,7 +325,7 @@ def run_benchmark():
     bundle = RetrieverBundle(vector_store, chunks, candidates=RETRIEVE_CANDIDATES)
 
     judge_llm = LangchainLLMWrapper(
-        ChatGroq(model=CHAT_MODEL, temperature=0, api_key=GROQ_API_KEY)
+        RotatingChatGroq(build_chat_groq(temperature=0))
     )
     judge_embeddings = LangchainEmbeddingsWrapper(get_embeddings())
 

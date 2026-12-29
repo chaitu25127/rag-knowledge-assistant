@@ -1,35 +1,18 @@
-import itertools
 import time
 from functools import lru_cache
 
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
-from langchain_groq import ChatGroq
 from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.prebuilt import ToolNode
 
 from backend import memory
 from backend.agent.prompts import SYSTEM_PROMPT
-from backend.config import CHAT_MODEL, get_groq_keys
+from backend.llm import RotatingChatGroq, build_chat_groq
 from backend.observability import agent_callbacks
 from backend.tools import get_tools
 from backend.tools.documents import sources_from_tool_text
 
 MAX_HISTORY_MESSAGES = 20
-
-
-def build_agent_llm(api_key):
-    """One Groq client for the agent.
-
-    reasoning_effort is kept low and max_tokens small so answers come back
-    quickly, which helps the latency target.
-    """
-    return ChatGroq(
-        model=CHAT_MODEL,
-        temperature=0,
-        api_key=api_key,
-        reasoning_effort="low",
-        max_tokens=450,
-    )
 
 
 def message_text(content):
@@ -57,19 +40,21 @@ def build_agent_graph(checkpointer):
     node and then back to the agent. Otherwise the run ends.
     """
     tools = get_tools()
-    keys = get_groq_keys()
-    llm_clients = [
-        build_agent_llm(api_key).bind_tools(tools) for api_key in keys
-    ]
-    key_rotation = itertools.count()
+    # rotation spreads requests across every Groq key and falls back on 429;
+    # reasoning_effort is low and max_tokens small to keep latency down.
+    agent_llm = RotatingChatGroq(
+        build_chat_groq(
+            temperature=0,
+            reasoning_effort="low",
+            max_tokens=250,
+        )
+    ).bind_tools(tools)
     tool_node = ToolNode(tools)
 
     def call_model(state):
-        # rotate across all configured Groq keys to spread rate limits
-        llm_with_tools = llm_clients[next(key_rotation) % len(llm_clients)]
         history = state["messages"][-MAX_HISTORY_MESSAGES:]
         messages = [SystemMessage(content=SYSTEM_PROMPT)] + list(history)
-        response = llm_with_tools.invoke(messages)
+        response = agent_llm.invoke(messages)
         return {"messages": [response]}
 
     def next_step(state):

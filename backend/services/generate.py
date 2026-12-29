@@ -1,9 +1,8 @@
 from functools import lru_cache
 
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_groq import ChatGroq
 
-from backend.config import CHAT_MODEL, GROQ_API_KEY
+from backend.llm import RotatingChatGroq, build_chat_groq
 
 PROMPT = ChatPromptTemplate.from_messages(
     [
@@ -21,12 +20,12 @@ PROMPT = ChatPromptTemplate.from_messages(
 
 @lru_cache(maxsize=1)
 def get_llm():
-    return ChatGroq(
-        model=CHAT_MODEL,
-        temperature=0,
-        api_key=GROQ_API_KEY,
-        reasoning_effort="low",
-        max_tokens=500,
+    return RotatingChatGroq(
+        build_chat_groq(
+            temperature=0,
+            reasoning_effort="low",
+            max_tokens=500,
+        )
     )
 
 
