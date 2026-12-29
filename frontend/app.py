@@ -274,6 +274,36 @@ st.markdown(
     .src-score { margin-left: auto; color: #c8b48a; font-size: 0.72rem; }
     .src-text { color: #9a9aa6; font-size: 0.78rem; line-height: 1.55; margin: 0.45rem 0 0; }
 
+    .ai-meta {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem;
+        margin-left: 0.3rem;
+    }
+    .tool-badge {
+        background: #171726;
+        border: 1px solid #2b2b44;
+        border-radius: 999px;
+        color: #a9a9d6;
+        font-size: 0.64rem;
+        padding: 0.08rem 0.42rem;
+    }
+    .latency-badge {
+        background: #142018;
+        border: 1px solid #24402e;
+        border-radius: 999px;
+        color: #7bd8a2;
+        font-size: 0.64rem;
+        padding: 0.08rem 0.42rem;
+    }
+    [class*="st-key-sess-"] [data-testid="stButton"] button {
+        justify-content: flex-start;
+        text-align: left;
+        font-size: 0.76rem;
+        padding: 0.34rem 0.5rem;
+    }
+
     .st-key-composer {
         position: absolute;
         left: 1.25rem;
@@ -349,6 +379,8 @@ st.markdown(
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
+if "session_id" not in st.session_state:
+    st.session_state.session_id = None
 
 
 def fetch_documents():
@@ -356,6 +388,16 @@ def fetch_documents():
         return requests.get(f"{API}/documents", headers=HEADERS, timeout=5).json()
     except requests.RequestException:
         return None
+
+
+def fetch_sessions():
+    try:
+        response = requests.get(f"{API}/sessions", headers=HEADERS, timeout=5)
+        if response.ok:
+            return response.json()
+    except requests.RequestException:
+        pass
+    return []
 
 
 def greeting():
@@ -391,63 +433,61 @@ def source_cards(sources):
     return "".join(cards)
 
 
-def plain_reply(prompt):
+def agent_reply(prompt, session_id):
+    """Ask the LangGraph agent and return the full response dictionary."""
+    payload = {"question": prompt}
+    if session_id:
+        payload["session_id"] = session_id
     try:
         response = requests.post(
-            f"{API}/chat",
-            json={"question": prompt},
+            f"{API}/agent/chat",
+            json=payload,
             headers=HEADERS,
             timeout=300,
         )
-        response.raise_for_status()
-        body = response.json()
-        return body.get("answer", ""), body.get("sources", [])
-    except (requests.RequestException, ValueError) as error:
-        return f"Request failed: {error}", []
+    except requests.RequestException as error:
+        return {"answer": f"Request failed: {error}", "sources": [], "tools_used": [], "session_id": session_id, "latency_ms": None}
+
+    if not response.ok:
+        try:
+            detail = response.json().get("detail", response.text)
+        except ValueError:
+            detail = response.text
+        return {"answer": f"Request failed: {detail}", "sources": [], "tools_used": [], "session_id": session_id, "latency_ms": None}
+
+    body = response.json()
+    body.setdefault("sources", [])
+    body.setdefault("tools_used", [])
+    return body
 
 
-def stream_reply(prompt, reply_slot, source_slot):
-    answer = ""
-    sources = []
-    saw_event = False
+def load_session(session_id):
     try:
-        with requests.post(
-            f"{API}/chat/stream",
-            json={"question": prompt},
-            headers=HEADERS,
-            stream=True,
-            timeout=300,
-        ) as response:
-            response.raise_for_status()
-            for line in response.iter_lines():
-                if not line:
-                    continue
-                saw_event = True
-                event = json.loads(line)
-                if event["type"] == "sources":
-                    sources = event["sources"]
-                elif event["type"] == "token":
-                    answer += event["token"]
-                    reply_slot.markdown(answer + "▌")
-                elif event["type"] == "done":
-                    break
-    except (requests.RequestException, ValueError):
-        pass
-
-    # Some proxies buffer or drop the NDJSON stream, so ask the plain endpoint.
-    if not saw_event:
-        answer, sources = plain_reply(prompt)
-
-    reply_slot.markdown(answer or "No answer returned.")
-    if sources:
-        source_slot.markdown(
-            '<div class="src-label">Sources</div>' + source_cards(sources),
-            unsafe_allow_html=True,
+        response = requests.get(
+            f"{API}/sessions/{session_id}/messages", headers=HEADERS, timeout=10
         )
-    return answer, sources
+        if response.ok:
+            return response.json()
+    except requests.RequestException:
+        pass
+    return None
+
+
+def assistant_meta_html(message):
+    tools = message.get("tools_used") or []
+    latency = message.get("latency_ms")
+    parts = []
+    for tool in tools:
+        parts.append(f'<span class="tool-badge">{html.escape(tool)}</span>')
+    if latency is not None:
+        parts.append(f'<span class="latency-badge">{float(latency) / 1000:.2f}s</span>')
+    if not parts:
+        return ""
+    return '<span class="ai-meta">' + "".join(parts) + "</span>"
 
 
 documents = fetch_documents()
+sessions = fetch_sessions()
 
 with st.sidebar:
     st.markdown(
@@ -457,7 +497,34 @@ with st.sidebar:
 
     if st.button("+  New chat", use_container_width=True):
         st.session_state.messages = []
+        st.session_state.session_id = None
         st.rerun()
+
+    st.markdown(
+        f'<div class="sect">Chats · {len(sessions)}</div>',
+        unsafe_allow_html=True,
+    )
+    if not sessions:
+        st.caption("No saved chats yet.")
+    for item in sessions[:12]:
+        session_id = item["session_id"]
+        title = (item.get("title") or "New chat")[:34]
+        marker = "• " if st.session_state.session_id == session_id else ""
+        if st.button(f"{marker}{title}", key=f"sess-{session_id}", use_container_width=True):
+            detail = load_session(session_id)
+            if detail:
+                st.session_state.session_id = session_id
+                st.session_state.messages = []
+                for turn in detail.get("messages", []):
+                    st.session_state.messages.append(
+                        {
+                            "role": turn.get("role", "assistant"),
+                            "content": turn.get("content", ""),
+                            "sources": turn.get("sources", []),
+                            "tools_used": turn.get("tools_used", []),
+                        }
+                    )
+                st.rerun()
 
     search = st.text_input(
         "Search",
@@ -547,7 +614,9 @@ with chat_col:
                 )
             else:
                 st.markdown(
-                    '<div class="ai-tag"><span class="ai-dot">AI</span>assistant</div>',
+                    '<div class="ai-tag"><span class="ai-dot">AI</span>assistant'
+                    + assistant_meta_html(message)
+                    + "</div>",
                     unsafe_allow_html=True,
                 )
                 st.markdown(message["content"])
@@ -582,9 +651,38 @@ with chat_col:
                 '<div class="ai-tag"><span class="ai-dot">AI</span>assistant</div>',
                 unsafe_allow_html=True,
             )
-            answer, sources = stream_reply(pending, reply_slot, source_slot)
+            with st.spinner("Agent is thinking..."):
+                result = agent_reply(pending, st.session_state.get("session_id"))
+            answer = result.get("answer") or "No answer returned."
+            sources = result.get("sources", [])
+            tools_used = result.get("tools_used", [])
+            latency_ms = result.get("latency_ms")
+            if result.get("session_id"):
+                st.session_state.session_id = result["session_id"]
+
+            meta = assistant_meta_html(
+                {"tools_used": tools_used, "latency_ms": latency_ms}
+            )
+            tag_slot.markdown(
+                '<div class="ai-tag"><span class="ai-dot">AI</span>assistant'
+                + meta
+                + "</div>",
+                unsafe_allow_html=True,
+            )
+            reply_slot.markdown(answer)
+            if sources:
+                source_slot.markdown(
+                    '<div class="src-label">Sources</div>' + source_cards(sources),
+                    unsafe_allow_html=True,
+                )
             st.session_state.messages.append(
-                {"role": "assistant", "content": answer, "sources": sources}
+                {
+                    "role": "assistant",
+                    "content": answer,
+                    "sources": sources,
+                    "tools_used": tools_used,
+                    "latency_ms": latency_ms,
+                }
             )
 
 with rail_col:
