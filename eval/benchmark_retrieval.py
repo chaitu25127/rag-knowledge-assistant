@@ -4,7 +4,8 @@ Runs 37 labeled questions from eval/gold_set.json against a fresh Chroma
 index of the Northwind handbook and reports:
 
 - labeled retrieval metrics (recall@k, MRR, rank-aware precision)
-- Ragas metrics judged by Groq gpt-oss-120b:
+- Ragas metrics judged by a local Ollama model (qwen2.5:3b) by default, or
+  Groq gpt-oss-120b when RAGAS_JUDGE_BACKEND=groq:
   context_precision, context_recall, faithfulness, answer_relevancy
 
 Reports are written to reports/retrieval_benchmark.json and .md. The run is
@@ -35,9 +36,31 @@ from backend.services.store import build_vector_store  # noqa: E402
 from langchain_core.messages import HumanMessage, SystemMessage  # noqa: E402
 from langsmith import traceable  # noqa: E402
 from ragas import EvaluationDataset, RunConfig, evaluate  # noqa: E402
+from ragas import dataset_schema as ragas_dataset_schema  # noqa: E402
 from ragas.embeddings import LangchainEmbeddingsWrapper  # noqa: E402
 from ragas.llms import LangchainLLMWrapper  # noqa: E402
 from ragas.metrics import ContextPrecision, ContextRecall, Faithfulness, ResponseRelevancy  # noqa: E402
+
+_original_parse_run_traces = ragas_dataset_schema.parse_run_traces
+
+
+def _safe_parse_run_traces(traces, parent_run_id=None):
+    """Keep Ragas from crashing when its internal tracer has no trace tree.
+
+    Ragas 0.4.4 builds its own traces for the result object, which this
+    benchmark does not use. Some runs (for example long ones under the
+    LangSmith/Langfuse wrappers) finish scoring with no root trace recorded,
+    and Ragas raises IndexError while building the result. The metric scores
+    are already computed at that point, so returning an empty trace list is
+    safe.
+    """
+    try:
+        return _original_parse_run_traces(traces, parent_run_id)
+    except (IndexError, ValueError):
+        return []
+
+
+ragas_dataset_schema.parse_run_traces = _safe_parse_run_traces
 
 ROOT = Path(__file__).resolve().parent.parent
 GOLD_PATH = ROOT / "eval" / "gold_set.json"
