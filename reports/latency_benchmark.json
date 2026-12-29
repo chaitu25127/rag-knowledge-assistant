@@ -1,0 +1,1620 @@
+{
+  "metadata": {
+    "timestamp": "2026-12-29T16:11:54+00:00",
+    "started_at": "2026-12-29T16:06:06+00:00",
+    "model": "openai/gpt-oss-120b",
+    "router_model": "openai/gpt-oss-20b",
+    "answer_model": "openai/gpt-oss-120b",
+    "paced_seconds": 9.0,
+    "retrieve_candidates": 20,
+    "langsmith_project": "rag-knowledge-assistant",
+    "langsmith_verified_runs": 37,
+    "langfuse_trace_count": 37,
+    "target_p50_ms": 1100.0,
+    "tag": "latency-benchmark"
+  },
+  "summary": {
+    "run_count": 37,
+    "p50_ms": 1046.33,
+    "mean_ms": 1146.95,
+    "p95_ms": 1791.66,
+    "min_ms": 757.4,
+    "max_ms": 3359.5,
+    "wall_p50_ms": 1051.57,
+    "target_p50_ms": 1100.0,
+    "target_met": true
+  },
+  "runs": [
+    {
+      "answer": "The handbook is named **\u201cNorthwind Operations Handbook.\u201d**",
+      "session_id": "lat-20261229213555-01",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 46
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind runs a small support platform for independent bookshops.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 2488.63,
+      "langsmith_run_id": "01a2c28d-5c95-78c1-932d-4e9575ff5b92",
+      "langfuse_trace_id": "82c5f35716fc51491d0ad82b1925e7a7",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/82c5f35716fc51491d0ad82b1925e7a7",
+      "index": 1,
+      "question_id": 1,
+      "question": "What is the name of the handbook?",
+      "gold_chunk": 0,
+      "wall_ms": 6118.95,
+      "pacing_wait_seconds": 7.48
+    },
+    {
+      "answer": "Northwind runs a **small support platform for independent bookshops**.",
+      "session_id": "lat-20261229213555-02",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind runs a small support platform for independent bookshops.",
+          "score": 100
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 80
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 1617.42,
+      "langsmith_run_id": "01a2c28d-7fbc-7771-9610-7d6b6eaa5fdc",
+      "langfuse_trace_id": "44b4e192753215b46d3d438cc9e621ed",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/44b4e192753215b46d3d438cc9e621ed",
+      "index": 2,
+      "question_id": 2,
+      "question": "What kind of platform does Northwind run?",
+      "gold_chunk": 1,
+      "wall_ms": 1622.8,
+      "pacing_wait_seconds": 2.88
+    },
+    {
+      "answer": "Northwind\u2019s platform is built to support independent bookshops.",
+      "session_id": "lat-20261229213555-03",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind runs a small support platform for independent bookshops.",
+          "score": 100
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 15
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 976.02,
+      "langsmith_run_id": "01a2c28d-a2e5-7573-80f2-51f94716cc4f",
+      "langfuse_trace_id": "619230e1073af18bc69a77bc02f7f1ea",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/619230e1073af18bc69a77bc02f7f1ea",
+      "index": 3,
+      "question_id": 3,
+      "question": "Who is Northwind's platform built for?",
+      "gold_chunk": 1,
+      "wall_ms": 979.77,
+      "pacing_wait_seconds": 7.38
+    },
+    {
+      "answer": "The platform serves **12 partner teams**.",
+      "session_id": "lat-20261229213555-04",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "The platform serves 12 partner teams across three regions.",
+          "score": 96
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 2
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 1249.31,
+      "langsmith_run_id": "01a2c28d-c60c-7d41-8523-fd5444dec472",
+      "langfuse_trace_id": "b23414596f615ea1ab61c47a628dd2d9",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/b23414596f615ea1ab61c47a628dd2d9",
+      "index": 4,
+      "question_id": 4,
+      "question": "How many partner teams does the platform serve?",
+      "gold_chunk": 1,
+      "wall_ms": 1253.88,
+      "pacing_wait_seconds": 8.02
+    },
+    {
+      "answer": "The 12 partner teams cover **three regions**.",
+      "session_id": "lat-20261229213555-05",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "The platform serves 12 partner teams across three regions.",
+          "score": 99
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 3359.5,
+      "langsmith_run_id": "01a2c28d-e93d-7813-bbe7-903fa2afc409",
+      "langfuse_trace_id": "eb828d0fb11b218f5acfd578f8061123",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/eb828d0fb11b218f5acfd578f8061123",
+      "index": 5,
+      "question_id": 5,
+      "question": "How many regions do the 12 partner teams cover?",
+      "gold_chunk": 1,
+      "wall_ms": 3363.04,
+      "pacing_wait_seconds": 7.75
+    },
+    {
+      "answer": "The monthly operations budget is **$4,000**, split evenly between hosting, support staff, and tooling.",
+      "session_id": "lat-20261229213555-06",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "The monthly operations budget is 4,000 dollars, split evenly between hosting, support staff and tooling.",
+          "score": 100
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 1267.57,
+      "langsmith_run_id": "01a2c28e-0c5b-7b21-a0c6-0372fb62809b",
+      "langfuse_trace_id": "4406481ff1d5e225f85f15e350d5b6a3",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/4406481ff1d5e225f85f15e350d5b6a3",
+      "index": 6,
+      "question_id": 6,
+      "question": "What is the monthly operations budget?",
+      "gold_chunk": 1,
+      "wall_ms": 1271.69,
+      "pacing_wait_seconds": 5.62
+    },
+    {
+      "answer": "The monthly operations budget of\u202f$4,000 is split evenly among three categories: hosting, support staff, and tooling.",
+      "session_id": "lat-20261229213555-07",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "The monthly operations budget is 4,000 dollars, split evenly between hosting, support staff and tooling.",
+          "score": 100
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 1046.33,
+      "langsmith_run_id": "01a2c28e-2f8c-73d3-8bbb-623584f113f5",
+      "langfuse_trace_id": "aacefc1e7e1c4d5d2ed0486f6720ded3",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/aacefc1e7e1c4d5d2ed0486f6720ded3",
+      "index": 7,
+      "question_id": 7,
+      "question": "How is the monthly operations budget divided?",
+      "gold_chunk": 1,
+      "wall_ms": 1051.57,
+      "pacing_wait_seconds": 7.73
+    },
+    {
+      "answer": "The monthly operations budget is split evenly among **hosting, support staff, and tooling**.",
+      "session_id": "lat-20261229213555-08",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "The monthly operations budget is 4,000 dollars, split evenly between hosting, support staff and tooling.",
+          "score": 100
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 996.0,
+      "langsmith_run_id": "01a2c28e-52ad-7f80-92f7-7ea74ef74e87",
+      "langfuse_trace_id": "3bfe062dda3db4fc52f086de22343bec",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/3bfe062dda3db4fc52f086de22343bec",
+      "index": 8,
+      "question_id": 8,
+      "question": "Which three areas share the monthly operations budget?",
+      "gold_chunk": 1,
+      "wall_ms": 1001.11,
+      "pacing_wait_seconds": 7.94
+    },
+    {
+      "answer": "Northwind\u2019s monthly operations budget is **$4,000**, split evenly among hosting, support staff, and tooling.",
+      "session_id": "lat-20261229213555-09",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "The monthly operations budget is 4,000 dollars, split evenly between hosting, support staff and tooling.",
+          "score": 100
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 71
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 889.35,
+      "langsmith_run_id": "01a2c28e-75d9-7903-ab32-86f804fb1401",
+      "langfuse_trace_id": "27b399d3b66587c464f82723cce4ef4f",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/27b399d3b66587c464f82723cce4ef4f",
+      "index": 9,
+      "question_id": 9,
+      "question": "How much money does Northwind spend on operations each month?",
+      "gold_chunk": 1,
+      "wall_ms": 892.94,
+      "pacing_wait_seconds": 8.0
+    },
+    {
+      "answer": "Northwind supports **12 partner teams**.",
+      "session_id": "lat-20261229213555-10",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind runs a small support platform for independent bookshops.",
+          "score": 100
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 15
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 983.77,
+      "langsmith_run_id": "01a2c28e-98f8-7941-9f4d-0957420689c3",
+      "langfuse_trace_id": "eb19eac29fa0edfd33376d63243aa2cb",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/eb19eac29fa0edfd33376d63243aa2cb",
+      "index": 10,
+      "question_id": 10,
+      "question": "How many partner teams does Northwind support?",
+      "gold_chunk": 1,
+      "wall_ms": 995.73,
+      "pacing_wait_seconds": 8.09
+    },
+    {
+      "answer": "Onboarding a new partner typically takes about **two weeks**\u2014the first week for catalogue import and the second week for staff training and a trial run.",
+      "session_id": "lat-20261229213555-11",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 100
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "The platform serves 12 partner teams across three regions.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 1033.21,
+      "langsmith_run_id": "01a2c28e-bc2e-7730-9fa1-55019836b274",
+      "langfuse_trace_id": "9ca0ce6b1c4c361bcbd69cda6abcb234",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/9ca0ce6b1c4c361bcbd69cda6abcb234",
+      "index": 11,
+      "question_id": 11,
+      "question": "How long does onboarding a new partner take?",
+      "gold_chunk": 2,
+      "wall_ms": 1038.41,
+      "pacing_wait_seconds": 8.02
+    },
+    {
+      "answer": "During the first week of partner onboarding, the focus is on catalogue import. This includes getting the partner\u2019s product catalogue loaded into the system.",
+      "session_id": "lat-20261229213555-12",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 100
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "The platform serves 12 partner teams across three regions.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 783.5,
+      "langsmith_run_id": "01a2c28e-df51-7821-b4e7-db58d6dd48a8",
+      "langfuse_trace_id": "54550b0200388800d7e9c7bbd32060f8",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/54550b0200388800d7e9c7bbd32060f8",
+      "index": 12,
+      "question_id": 12,
+      "question": "What happens during the first week of partner onboarding?",
+      "gold_chunk": 2,
+      "wall_ms": 787.54,
+      "pacing_wait_seconds": 7.95
+    },
+    {
+      "answer": "The second week of onboarding covers staff training and a trial run.",
+      "session_id": "lat-20261229213555-13",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 100
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind runs a small support platform for independent bookshops.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 1120.7,
+      "langsmith_run_id": "01a2c28f-0273-74a3-b45d-14b8a5ae89f2",
+      "langfuse_trace_id": "a0559c1024373c7b4fec36b52f5ae9bd",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/a0559c1024373c7b4fec36b52f5ae9bd",
+      "index": 13,
+      "question_id": 13,
+      "question": "What is covered in the second week of onboarding?",
+      "gold_chunk": 2,
+      "wall_ms": 1125.01,
+      "pacing_wait_seconds": 8.2
+    },
+    {
+      "answer": "Catalogue import is done in the first week of onboarding.",
+      "session_id": "lat-20261229213555-14",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "The first week covers catalogue import, the second covers staff training and a trial run.",
+          "score": 100
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind runs a small support platform for independent bookshops.",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 831.78,
+      "langsmith_run_id": "01a2c28f-259e-78b0-b07e-b83019c12d54",
+      "langfuse_trace_id": "b26524f6a5924acea2fe061fc1a8a0b4",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/b26524f6a5924acea2fe061fc1a8a0b4",
+      "index": 14,
+      "question_id": 14,
+      "question": "During which week of onboarding is catalogue import done?",
+      "gold_chunk": 2,
+      "wall_ms": 835.62,
+      "pacing_wait_seconds": 7.88
+    },
+    {
+      "answer": "Staff training and the trial run are scheduled for the second week of the onboarding process.",
+      "session_id": "lat-20261229213555-15",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "The first week covers catalogue import, the second covers staff training and a trial run.",
+          "score": 98
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "The monthly operations budget is 4,000 dollars, split evenly between hosting, support staff and tooling.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 1156.66,
+      "langsmith_run_id": "01a2c28f-48c0-7611-9abd-bee17c248f24",
+      "langfuse_trace_id": "3a2921c788524fe3014a8ad6a0f81fa2",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/3a2921c788524fe3014a8ad6a0f81fa2",
+      "index": 15,
+      "question_id": 15,
+      "question": "When do staff training and a trial run take place?",
+      "gold_chunk": 2,
+      "wall_ms": 1160.8,
+      "pacing_wait_seconds": 8.16
+    },
+    {
+      "answer": "The first week of onboarding a new partner focuses on catalogue import.",
+      "session_id": "lat-20261229213555-16",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 100
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "The platform serves 12 partner teams across three regions.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 1532.62,
+      "langsmith_run_id": "01a2c28f-6bf0-7ac3-b1d2-604b5aa4e591",
+      "langfuse_trace_id": "455687144ad4bf6f6293e435740e6dc8",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/455687144ad4bf6f6293e435740e6dc8",
+      "index": 16,
+      "question_id": 16,
+      "question": "What does the first week of onboarding a new partner involve?",
+      "gold_chunk": 2,
+      "wall_ms": 1538.71,
+      "pacing_wait_seconds": 7.84
+    },
+    {
+      "answer": "After the catalogue import is completed (the first week of onboarding), the second week focuses on staff training and running a trial run with the new partner.",
+      "session_id": "lat-20261229213555-17",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 100
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "The platform serves 12 partner teams across three regions.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 1158.23,
+      "langsmith_run_id": "01a2c28f-8f13-7181-b54b-9acc09c409cd",
+      "langfuse_trace_id": "7791adc0b978443502ee2e4c7359ba5f",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/7791adc0b978443502ee2e4c7359ba5f",
+      "index": 17,
+      "question_id": 17,
+      "question": "What happens after catalogue import during partner onboarding?",
+      "gold_chunk": 2,
+      "wall_ms": 1161.08,
+      "pacing_wait_seconds": 7.45
+    },
+    {
+      "answer": "Onboarding a new partner takes about **two weeks**.",
+      "session_id": "lat-20261229213555-18",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 100
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "The platform serves 12 partner teams across three regions.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 847.69,
+      "langsmith_run_id": "01a2c28f-b243-7483-994b-b00609f41fc8",
+      "langfuse_trace_id": "dae42b7855e2c235fe7200cc04ea2fa3",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/dae42b7855e2c235fe7200cc04ea2fa3",
+      "index": 18,
+      "question_id": 18,
+      "question": "How many weeks does it take to onboard a new partner?",
+      "gold_chunk": 2,
+      "wall_ms": 851.01,
+      "pacing_wait_seconds": 7.84
+    },
+    {
+      "answer": "Northwind\u2019s support hours are\u202f09:00\u202fto\u202f18:00\u202fCET, Monday\u202fthrough\u202fFriday.",
+      "session_id": "lat-20261229213555-19",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "score": 83
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind runs a small support platform for independent bookshops.",
+          "score": 94
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 17
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 956.74,
+      "langsmith_run_id": "01a2c28f-d566-7391-bc34-8cec057f5b4d",
+      "langfuse_trace_id": "7edb5cd4573199966ce076d15e3d18bf",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/7edb5cd4573199966ce076d15e3d18bf",
+      "index": 19,
+      "question_id": 19,
+      "question": "What are Northwind's support hours?",
+      "gold_chunk": 3,
+      "wall_ms": 961.06,
+      "pacing_wait_seconds": 8.14
+    },
+    {
+      "answer": "Support is available Monday\u202fthrough\u202fFriday, from 09:00 to 18:00\u202fCET.",
+      "session_id": "lat-20261229213555-20",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "score": 64
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind runs a small support platform for independent bookshops.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 863.6,
+      "langsmith_run_id": "01a2c28f-f88a-7a61-95ac-40fd27d08740",
+      "langfuse_trace_id": "bbb3f65ef306d94a60e68a1ca17ebd0a",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/bbb3f65ef306d94a60e68a1ca17ebd0a",
+      "index": 20,
+      "question_id": 20,
+      "question": "On which days is support available?",
+      "gold_chunk": 3,
+      "wall_ms": 866.55,
+      "pacing_wait_seconds": 8.03
+    },
+    {
+      "answer": "The support hours are listed in CET (Central European Time).",
+      "session_id": "lat-20261229213555-21",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "score": 100
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind runs a small support platform for independent bookshops.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 885.63,
+      "langsmith_run_id": "01a2c290-1bbc-78b2-8ef4-c5dd4b5d09d1",
+      "langfuse_trace_id": "06129b86c335470ce8fa3e580e466ca0",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/06129b86c335470ce8fa3e580e466ca0",
+      "index": 21,
+      "question_id": 21,
+      "question": "Which time zone are the support hours in?",
+      "gold_chunk": 3,
+      "wall_ms": 890.01,
+      "pacing_wait_seconds": 8.14
+    },
+    {
+      "answer": "Support is open from\u202f09:00\u202fto\u202f18:00\u202fCET, Monday through Friday.",
+      "session_id": "lat-20261229213555-22",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind runs a small support platform for independent bookshops.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 1159.19,
+      "langsmith_run_id": "01a2c290-3ee7-7820-bcda-873e96159b9a",
+      "langfuse_trace_id": "1a03054d752f0a4dfc5c73d4eed35fa6",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/1a03054d752f0a4dfc5c73d4eed35fa6",
+      "index": 22,
+      "question_id": 22,
+      "question": "What time does support open and close?",
+      "gold_chunk": 3,
+      "wall_ms": 1163.48,
+      "pacing_wait_seconds": 8.11
+    },
+    {
+      "answer": "Urgent issues outside support hours are handled by the on\u2011call engineer via the pager.",
+      "session_id": "lat-20261229213555-23",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Urgent issues outside those hours go to the on-call engineer through the pager.",
+          "score": 100
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind runs a small support platform for independent bookshops.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 1116.12,
+      "langsmith_run_id": "01a2c290-621c-7293-960b-f8fcb54790e4",
+      "langfuse_trace_id": "825d69f0de91d440c18cbf907f77f8ae",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/825d69f0de91d440c18cbf907f77f8ae",
+      "index": 23,
+      "question_id": 23,
+      "question": "Who handles urgent issues outside support hours?",
+      "gold_chunk": 3,
+      "wall_ms": 1122.13,
+      "pacing_wait_seconds": 7.84
+    },
+    {
+      "answer": "Urgent issues outside support hours are reported to the on\u2011call engineer via the pager.",
+      "session_id": "lat-20261229213555-24",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Urgent issues outside those hours go to the on-call engineer through the pager.",
+          "score": 100
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind runs a small support platform for independent bookshops.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 836.32,
+      "langsmith_run_id": "01a2c290-8545-7241-9a78-604cb3d48fb3",
+      "langfuse_trace_id": "c81fe8ab7bcc00ed8cce95cbb1f99dab",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/c81fe8ab7bcc00ed8cce95cbb1f99dab",
+      "index": 24,
+      "question_id": 24,
+      "question": "How are urgent issues outside support hours reported?",
+      "gold_chunk": 3,
+      "wall_ms": 847.77,
+      "pacing_wait_seconds": 7.88
+    },
+    {
+      "answer": "Support hours are 09:00\u202f\u2013\u202f18:00\u202fCET, Monday to Friday.",
+      "session_id": "lat-20261229213555-25",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "score": 100
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind runs a small support platform for independent bookshops.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 757.4,
+      "langsmith_run_id": "01a2c290-a872-7683-baab-e36327a22e34",
+      "langfuse_trace_id": "b718fd53d95c5e2d67dbf8817c8c3fbd",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/b718fd53d95c5e2d67dbf8817c8c3fbd",
+      "index": 25,
+      "question_id": 25,
+      "question": "What are support hours in CET on weekdays?",
+      "gold_chunk": 3,
+      "wall_ms": 761.12,
+      "pacing_wait_seconds": 8.16
+    },
+    {
+      "answer": "Support is available Monday\u2011Friday, 09:00\u201118:00\u202fCET. Weekends are not covered.",
+      "session_id": "lat-20261229213555-26",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "score": 74
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind runs a small support platform for independent bookshops.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 890.13,
+      "langsmith_run_id": "01a2c290-cba8-7450-a793-7648844a9771",
+      "langfuse_trace_id": "cef3a3884e8cdd8a286b597f085fe9c4",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/cef3a3884e8cdd8a286b597f085fe9c4",
+      "index": 26,
+      "question_id": 26,
+      "question": "Is support available on weekends?",
+      "gold_chunk": 3,
+      "wall_ms": 893.5,
+      "pacing_wait_seconds": 8.25
+    },
+    {
+      "answer": "Refunds above\u202f$250 require approval from the finance lead.",
+      "session_id": "lat-20261229213555-27",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Refunds above 250 dollars need approval from the finance lead.",
+          "score": 18
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind runs a small support platform for independent bookshops.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 878.37,
+      "langsmith_run_id": "01a2c290-eed6-75e1-a90f-9185ea98e543",
+      "langfuse_trace_id": "6ab89cb7c45daebd55479398de08824f",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/6ab89cb7c45daebd55479398de08824f",
+      "index": 27,
+      "question_id": 27,
+      "question": "What is the refund threshold that requires approval?",
+      "gold_chunk": 3,
+      "wall_ms": 883.28,
+      "pacing_wait_seconds": 8.11
+    },
+    {
+      "answer": "Refunds above\u202f$250 must be approved by the finance lead.",
+      "session_id": "lat-20261229213555-28",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Refunds above 250 dollars need approval from the finance lead.",
+          "score": 100
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "The monthly operations budget is 4,000 dollars, split evenly between hosting, support staff and tooling.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 1085.81,
+      "langsmith_run_id": "01a2c291-11f9-7851-8cbb-8fc5e737ea7e",
+      "langfuse_trace_id": "5d6e786c7f560ffdcbe99f937af9006c",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/5d6e786c7f560ffdcbe99f937af9006c",
+      "index": 28,
+      "question_id": 28,
+      "question": "Who must approve refunds above 250 dollars?",
+      "gold_chunk": 3,
+      "wall_ms": 1089.45,
+      "pacing_wait_seconds": 8.11
+    },
+    {
+      "answer": "Yes. Refunds above\u202f$250, such as a $300 refund, require approval from the finance lead.",
+      "session_id": "lat-20261229213555-29",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Refunds above 250 dollars need approval from the finance lead.",
+          "score": 99
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "The monthly operations budget is 4,000 dollars, split evenly between hosting, support staff and tooling.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 927.56,
+      "langsmith_run_id": "01a2c291-352f-74c2-974a-6b608fdb6157",
+      "langfuse_trace_id": "26bc49325058dbe58d390cb8aa278267",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/26bc49325058dbe58d390cb8aa278267",
+      "index": 29,
+      "question_id": 29,
+      "question": "Does a 300 dollar refund need approval?",
+      "gold_chunk": 3,
+      "wall_ms": 931.39,
+      "pacing_wait_seconds": 7.92
+    },
+    {
+      "answer": "Refunds above\u202f$250 need approval from the finance lead.",
+      "session_id": "lat-20261229213555-30",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Refunds above 250 dollars need approval from the finance lead.",
+          "score": 1
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind runs a small support platform for independent bookshops.",
+          "score": 1
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 1318.02,
+      "langsmith_run_id": "01a2c291-5864-7fa1-913a-218d11693fc6",
+      "langfuse_trace_id": "66be2daa0934348c1c7a20a56b875e62",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/66be2daa0934348c1c7a20a56b875e62",
+      "index": 30,
+      "question_id": 30,
+      "question": "Who approves large refunds at Northwind?",
+      "gold_chunk": 3,
+      "wall_ms": 1321.93,
+      "pacing_wait_seconds": 8.08
+    },
+    {
+      "answer": "Refunds above\u202f$250 require approval from the finance lead.",
+      "session_id": "lat-20261229213555-31",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Refunds above 250 dollars need approval from the finance lead.",
+          "score": 99
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "The monthly operations budget is 4,000 dollars, split evenly between hosting, support staff and tooling.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "The first week covers catalogue import, the second covers staff training and a trial run.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 1132.83,
+      "langsmith_run_id": "01a2c291-7b89-77f0-aca7-ecf0cc8f61c6",
+      "langfuse_trace_id": "eaf3eadfdab2c9b9da265eed3ef0b8d5",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/eaf3eadfdab2c9b9da265eed3ef0b8d5",
+      "index": 31,
+      "question_id": 31,
+      "question": "What has to happen for refunds over 250 dollars?",
+      "gold_chunk": 3,
+      "wall_ms": 1137.53,
+      "pacing_wait_seconds": 7.67
+    },
+    {
+      "answer": "Refunds up to\u202f$250 can be processed without finance\u2011lead approval.",
+      "session_id": "lat-20261229213555-32",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Refunds above 250 dollars need approval from the finance lead.",
+          "score": 98
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind runs a small support platform for independent bookshops.",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 963.14,
+      "langsmith_run_id": "01a2c291-9eb0-72a1-84c7-c9ef68bd5327",
+      "langfuse_trace_id": "5c198a6e3c33cbeaa40288e3a7ac41a4",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/5c198a6e3c33cbeaa40288e3a7ac41a4",
+      "index": 32,
+      "question_id": 32,
+      "question": "How much can be refunded without finance lead approval?",
+      "gold_chunk": 3,
+      "wall_ms": 966.39,
+      "pacing_wait_seconds": 7.86
+    },
+    {
+      "answer": "Weekday support hours are 09:00\u202f\u2013\u202f18:00\u202fCET, Monday through Friday.",
+      "session_id": "lat-20261229213555-33",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "score": 100
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind runs a small support platform for independent bookshops.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 1055.39,
+      "langsmith_run_id": "01a2c291-c1d9-7c63-9006-49996934e3d8",
+      "langfuse_trace_id": "a129393892066472abdb7dd7bad89a9e",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/a129393892066472abdb7dd7bad89a9e",
+      "index": 33,
+      "question_id": 33,
+      "question": "What are the weekday support hours?",
+      "gold_chunk": 3,
+      "wall_ms": 1058.77,
+      "pacing_wait_seconds": 8.03
+    },
+    {
+      "answer": "Urgent issues after support hours should be sent to the on\u2011call engineer via the pager.",
+      "session_id": "lat-20261229213555-34",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Urgent issues outside those hours go to the on-call engineer through the pager.",
+          "score": 97
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind runs a small support platform for independent bookshops.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 1110.16,
+      "langsmith_run_id": "01a2c291-e500-7090-ad08-2f1b7b54a91b",
+      "langfuse_trace_id": "4aa8d5c051ce1c1b00be05612331669c",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/4aa8d5c051ce1c1b00be05612331669c",
+      "index": 34,
+      "question_id": 34,
+      "question": "Where do after-hours urgent issues go?",
+      "gold_chunk": 3,
+      "wall_ms": 1116.16,
+      "pacing_wait_seconds": 7.94
+    },
+    {
+      "answer": "The pager is used to reach the on\u2011call engineer for urgent support issues that occur outside the regular support hours (09:00\u201118:00\u202fCET, Monday\u2011Friday).",
+      "session_id": "lat-20261229213555-35",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Urgent issues outside those hours go to the on-call engineer through the pager.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind runs a small support platform for independent bookshops.",
+          "score": 99
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 22
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 1082.25,
+      "langsmith_run_id": "01a2c292-0822-7492-8778-cc751a99866e",
+      "langfuse_trace_id": "ef23c1c351c580403c0a8f72082d1be8",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/ef23c1c351c580403c0a8f72082d1be8",
+      "index": 35,
+      "question_id": 35,
+      "question": "What is the pager used for at Northwind?",
+      "gold_chunk": 3,
+      "wall_ms": 1085.35,
+      "pacing_wait_seconds": 7.88
+    },
+    {
+      "answer": "Refunds above\u202f$250 require approval from the **finance lead**.",
+      "session_id": "lat-20261229213555-36",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Refunds above 250 dollars need approval from the finance lead.",
+          "score": 98
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "The monthly operations budget is 4,000 dollars, split evenly between hosting, support staff and tooling.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "The first week covers catalogue import, the second covers staff training and a trial run.",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 903.35,
+      "langsmith_run_id": "01a2c292-2b54-7e52-8e19-31780e064b95",
+      "langfuse_trace_id": "ebb64bc224192f36cff301d3776cb768",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/ebb64bc224192f36cff301d3776cb768",
+      "index": 36,
+      "question_id": 36,
+      "question": "Which role approves refund requests over 250 dollars?",
+      "gold_chunk": 3,
+      "wall_ms": 907.41,
+      "pacing_wait_seconds": 7.92
+    },
+    {
+      "answer": "The on\u2011call engineer is contacted for urgent issues that occur **outside the regular support hours (09:00\u202f\u2013\u202f18:00\u202fCET, Monday\u2011Friday)**.",
+      "session_id": "lat-20261229213555-37",
+      "sources": [
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Urgent issues outside those hours go to the on-call engineer through the pager.",
+          "score": 87
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind Operations Handbook",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Onboarding a new partner takes about two weeks.",
+          "score": 0
+        },
+        {
+          "filename": "northwind.txt",
+          "page": null,
+          "snippet": "Northwind runs a small support platform for independent bookshops.",
+          "score": 0
+        }
+      ],
+      "tools_used": [
+        "search_documents"
+      ],
+      "latency_ms": 1176.67,
+      "langsmith_run_id": "01a2c292-4e71-7110-8241-28b4de4a10e5",
+      "langfuse_trace_id": "b00fc0b0080eb7572ff8697288c5246f",
+      "langfuse_trace_url": "https://cloud.langfuse.com/project/cmy8rapl001idad0d6dirc722/traces/b00fc0b0080eb7572ff8697288c5246f",
+      "index": 37,
+      "question_id": 37,
+      "question": "When is the on-call engineer contacted?",
+      "gold_chunk": 3,
+      "wall_ms": 1181.18,
+      "pacing_wait_seconds": 8.08
+    }
+  ]
+}
