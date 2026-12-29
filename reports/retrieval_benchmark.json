@@ -1,0 +1,4118 @@
+{
+  "metadata": {
+    "timestamp": "2026-12-29T16:44:48+00:00",
+    "chunk_count": 4,
+    "question_count": 37,
+    "top_k": 5,
+    "candidate_k": 20,
+    "chunk_size": 250,
+    "chunk_overlap": 50,
+    "judge_backend": "ollama",
+    "judge_model": "ollama:qwen2.5:3b",
+    "answer_model": "ollama:qwen2.5:3b",
+    "groq_model": "openai/gpt-oss-120b",
+    "ragas_max_workers": 2,
+    "ragas_version": "0.4.4",
+    "langsmith_run_id": "01a2c2b0-7ef3-7472-90ba-d5e2e6693c46",
+    "langfuse_trace_id": "086e859f5447384038a84fca6611f77a",
+    "elapsed_seconds": 5755.61
+  },
+  "configs": {
+    "vector": {
+      "labeled": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.25,
+        "mrr": 0.8829,
+        "rank_precision": 0.8829,
+        "hit_count": 37,
+        "question_count": 37
+      },
+      "ragas": {
+        "context_precision": 0.8806,
+        "context_precision_judged": 37,
+        "context_recall": 0.9358,
+        "context_recall_judged": 37,
+        "faithfulness": 0.9189,
+        "faithfulness_judged": 37,
+        "answer_relevancy": 0.3962,
+        "answer_relevancy_judged": 36
+      },
+      "ragas_per_question": [
+        {
+          "id": 1,
+          "question": "What is the name of the handbook?",
+          "answer": "Northwind Operations Handbook",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.5581
+        },
+        {
+          "id": 2,
+          "question": "What kind of platform does Northwind run?",
+          "answer": "A small support platform for independent bookshops.",
+          "context_precision": 0.5,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 3,
+          "question": "Who is Northwind's platform built for?",
+          "answer": "Independent bookshops.",
+          "context_precision": 0.5,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0837
+        },
+        {
+          "id": 4,
+          "question": "How many partner teams does the platform serve?",
+          "answer": "The platform serves 12 partner teams.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 1.0
+        },
+        {
+          "id": 5,
+          "question": "How many regions do the 12 partner teams cover?",
+          "answer": "Three regions.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.6245
+        },
+        {
+          "id": 6,
+          "question": "What is the monthly operations budget?",
+          "answer": "4,000 dollars",
+          "context_precision": 0.5,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 7,
+          "question": "How is the monthly operations budget divided?",
+          "answer": "It is split evenly between hosting, support staff, and tooling.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.4082
+        },
+        {
+          "id": 8,
+          "question": "Which three areas share the monthly operations budget?",
+          "answer": "Three areas share the monthly operations budget: hosting, support staff, and tooling.",
+          "context_precision": 0.5,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.9448
+        },
+        {
+          "id": 9,
+          "question": "How much money does Northwind spend on operations each month?",
+          "answer": "4,000 dollars",
+          "context_precision": 0.5,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 10,
+          "question": "How many partner teams does Northwind support?",
+          "answer": "Northwind supports 12 partner teams.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 1.0
+        },
+        {
+          "id": 11,
+          "question": "How long does onboarding a new partner take?",
+          "answer": "Two weeks.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.184
+        },
+        {
+          "id": 12,
+          "question": "What happens during the first week of partner onboarding?",
+          "answer": "Catalogue import is covered.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 0.5,
+          "answer_relevancy": 0.1417
+        },
+        {
+          "id": 13,
+          "question": "What is covered in the second week of onboarding?",
+          "answer": "Staff training and a trial run.",
+          "context_precision": 0.8333,
+          "context_recall": 0.125,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.4085
+        },
+        {
+          "id": 14,
+          "question": "During which week of onboarding is catalogue import done?",
+          "answer": "During the first week.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 15,
+          "question": "When do staff training and a trial run take place?",
+          "answer": "The second week.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 16,
+          "question": "What does the first week of onboarding a new partner involve?",
+          "answer": "The first week involves catalogue import.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.4855
+        },
+        {
+          "id": 17,
+          "question": "What happens after catalogue import during partner onboarding?",
+          "answer": "Staff training and a trial run.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.1438
+        },
+        {
+          "id": 18,
+          "question": "How many weeks does it take to onboard a new partner?",
+          "answer": "Two weeks.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.2522
+        },
+        {
+          "id": 19,
+          "question": "What are Northwind's support hours?",
+          "answer": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "context_precision": 0.8333,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.6464
+        },
+        {
+          "id": 20,
+          "question": "On which days is support available?",
+          "answer": "Monday to Friday",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.4804
+        },
+        {
+          "id": 21,
+          "question": "Which time zone are the support hours in?",
+          "answer": "CET",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 22,
+          "question": "What time does support open and close?",
+          "answer": "09:00 to 18:00 CET, Monday to Friday.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.5511
+        },
+        {
+          "id": 23,
+          "question": "Who handles urgent issues outside support hours?",
+          "answer": "The on-call engineer through the pager handles urgent issues outside support hours.",
+          "context_precision": 0.8333,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 1.0
+        },
+        {
+          "id": 24,
+          "question": "How are urgent issues outside support hours reported?",
+          "answer": "Urgent issues outside support hours are reported to the on-call engineer through the pager.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.8966
+        },
+        {
+          "id": 25,
+          "question": "What are support hours in CET on weekdays?",
+          "answer": "09:00 to 18:00",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.5864
+        },
+        {
+          "id": 26,
+          "question": "Is support available on weekends?",
+          "answer": "No.",
+          "context_precision": 1.0,
+          "context_recall": 0.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 27,
+          "question": "What is the refund threshold that requires approval?",
+          "answer": "250 dollars.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.2751
+        },
+        {
+          "id": 28,
+          "question": "Who must approve refunds above 250 dollars?",
+          "answer": "The finance lead must approve refunds above 250 dollars.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": null
+        },
+        {
+          "id": 29,
+          "question": "Does a 300 dollar refund need approval?",
+          "answer": "No.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 0.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 30,
+          "question": "Who approves large refunds at Northwind?",
+          "answer": "The finance lead approves refunds above 250 dollars.",
+          "context_precision": 0.5,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.649
+        },
+        {
+          "id": 31,
+          "question": "What has to happen for refunds over 250 dollars?",
+          "answer": "Refunds above 250 dollars need approval from the finance lead.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.8414
+        },
+        {
+          "id": 32,
+          "question": "How much can be refunded without finance lead approval?",
+          "answer": "250 dollars or less.",
+          "context_precision": 1.0,
+          "context_recall": 0.5,
+          "faithfulness": 0.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 33,
+          "question": "What are the weekday support hours?",
+          "answer": "09:00 to 18:00 CET",
+          "context_precision": 0.75,
+          "context_recall": 1.0,
+          "faithfulness": 0.5,
+          "answer_relevancy": 0.4509
+        },
+        {
+          "id": 34,
+          "question": "Where do after-hours urgent issues go?",
+          "answer": "To the on-call engineer through the pager.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.3926
+        },
+        {
+          "id": 35,
+          "question": "What is the pager used for at Northwind?",
+          "answer": "The pager is used for urgent issues outside the support hours.",
+          "context_precision": 0.3333,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 36,
+          "question": "Which role approves refund requests over 250 dollars?",
+          "answer": "The finance lead approves refund requests over 250 dollars.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.8673
+        },
+        {
+          "id": 37,
+          "question": "When is the on-call engineer contacted?",
+          "answer": "Urgent issues outside the normal support hours go to the on-call engineer.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.3896
+        }
+      ],
+      "retrieval_rows": [
+        {
+          "id": 1,
+          "question": "What is the name of the handbook?",
+          "reference": "The handbook is called Northwind Operations Handbook.",
+          "answer": "Northwind Operations Handbook",
+          "gold_chunk": 0,
+          "chunk_ids": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 2,
+          "question": "What kind of platform does Northwind run?",
+          "reference": "Northwind runs a small support platform for independent bookshops.",
+          "answer": "A small support platform for independent bookshops.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "rank": 2,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 0.5,
+          "rank_precision": 0.5
+        },
+        {
+          "id": 3,
+          "question": "Who is Northwind's platform built for?",
+          "reference": "It is built for independent bookshops.",
+          "answer": "Independent bookshops.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "rank": 2,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 0.5,
+          "rank_precision": 0.5
+        },
+        {
+          "id": 4,
+          "question": "How many partner teams does the platform serve?",
+          "reference": "The platform serves 12 partner teams.",
+          "answer": "The platform serves 12 partner teams.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 5,
+          "question": "How many regions do the 12 partner teams cover?",
+          "reference": "The partner teams are spread across three regions.",
+          "answer": "Three regions.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 6,
+          "question": "What is the monthly operations budget?",
+          "reference": "The monthly operations budget is 4,000 dollars.",
+          "answer": "4,000 dollars",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "rank": 2,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 0.5,
+          "rank_precision": 0.5
+        },
+        {
+          "id": 7,
+          "question": "How is the monthly operations budget divided?",
+          "reference": "It is split evenly between hosting, support staff and tooling.",
+          "answer": "It is split evenly between hosting, support staff, and tooling.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 8,
+          "question": "Which three areas share the monthly operations budget?",
+          "reference": "The budget is split evenly between hosting, support staff and tooling.",
+          "answer": "Three areas share the monthly operations budget: hosting, support staff, and tooling.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "rank": 2,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 0.5,
+          "rank_precision": 0.5
+        },
+        {
+          "id": 9,
+          "question": "How much money does Northwind spend on operations each month?",
+          "reference": "Northwind's monthly operations budget is 4,000 dollars.",
+          "answer": "4,000 dollars",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "rank": 2,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 0.5,
+          "rank_precision": 0.5
+        },
+        {
+          "id": 10,
+          "question": "How many partner teams does Northwind support?",
+          "reference": "Northwind supports 12 partner teams across three regions.",
+          "answer": "Northwind supports 12 partner teams.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 11,
+          "question": "How long does onboarding a new partner take?",
+          "reference": "Onboarding a new partner takes about two weeks.",
+          "answer": "Two weeks.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 12,
+          "question": "What happens during the first week of partner onboarding?",
+          "reference": "The first week covers catalogue import.",
+          "answer": "Catalogue import is covered.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 13,
+          "question": "What is covered in the second week of onboarding?",
+          "reference": "The second week covers staff training and a trial run.",
+          "answer": "Staff training and a trial run.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 14,
+          "question": "During which week of onboarding is catalogue import done?",
+          "reference": "Catalogue import is done in the first week.",
+          "answer": "During the first week.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 15,
+          "question": "When do staff training and a trial run take place?",
+          "reference": "They take place in the second week of onboarding.",
+          "answer": "The second week.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 16,
+          "question": "What does the first week of onboarding a new partner involve?",
+          "reference": "The first week covers catalogue import.",
+          "answer": "The first week involves catalogue import.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 17,
+          "question": "What happens after catalogue import during partner onboarding?",
+          "reference": "In the second week there is staff training and a trial run.",
+          "answer": "Staff training and a trial run.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 18,
+          "question": "How many weeks does it take to onboard a new partner?",
+          "reference": "It takes about two weeks.",
+          "answer": "Two weeks.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 19,
+          "question": "What are Northwind's support hours?",
+          "reference": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "answer": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "rank": 3,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 0.3333333333333333,
+          "rank_precision": 0.3333333333333333
+        },
+        {
+          "id": 20,
+          "question": "On which days is support available?",
+          "reference": "Support is available Monday to Friday.",
+          "answer": "Monday to Friday",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 21,
+          "question": "Which time zone are the support hours in?",
+          "reference": "The support hours are in CET.",
+          "answer": "CET",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 22,
+          "question": "What time does support open and close?",
+          "reference": "Support runs from 09:00 to 18:00 CET.",
+          "answer": "09:00 to 18:00 CET, Monday to Friday.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 23,
+          "question": "Who handles urgent issues outside support hours?",
+          "reference": "Urgent issues outside those hours go to the on-call engineer.",
+          "answer": "The on-call engineer through the pager handles urgent issues outside support hours.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 24,
+          "question": "How are urgent issues outside support hours reported?",
+          "reference": "They go to the on-call engineer through the pager.",
+          "answer": "Urgent issues outside support hours are reported to the on-call engineer through the pager.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 25,
+          "question": "What are support hours in CET on weekdays?",
+          "reference": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "answer": "09:00 to 18:00",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 26,
+          "question": "Is support available on weekends?",
+          "reference": "No, support hours are Monday to Friday.",
+          "answer": "No.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 27,
+          "question": "What is the refund threshold that requires approval?",
+          "reference": "Refunds above 250 dollars need approval.",
+          "answer": "250 dollars.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 28,
+          "question": "Who must approve refunds above 250 dollars?",
+          "reference": "The finance lead must approve refunds above 250 dollars.",
+          "answer": "The finance lead must approve refunds above 250 dollars.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 29,
+          "question": "Does a 300 dollar refund need approval?",
+          "reference": "Yes, refunds above 250 dollars need approval from the finance lead.",
+          "answer": "No.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 30,
+          "question": "Who approves large refunds at Northwind?",
+          "reference": "The finance lead approves refunds above 250 dollars.",
+          "answer": "The finance lead approves refunds above 250 dollars.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "rank": 2,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 0.5,
+          "rank_precision": 0.5
+        },
+        {
+          "id": 31,
+          "question": "What has to happen for refunds over 250 dollars?",
+          "reference": "They need approval from the finance lead.",
+          "answer": "Refunds above 250 dollars need approval from the finance lead.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 32,
+          "question": "How much can be refunded without finance lead approval?",
+          "reference": "Refunds up to 250 dollars do not need finance lead approval; anything above 250 dollars does.",
+          "answer": "250 dollars or less.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 33,
+          "question": "What are the weekday support hours?",
+          "reference": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "answer": "09:00 to 18:00 CET",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 34,
+          "question": "Where do after-hours urgent issues go?",
+          "reference": "They go to the on-call engineer through the pager.",
+          "answer": "To the on-call engineer through the pager.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 35,
+          "question": "What is the pager used for at Northwind?",
+          "reference": "Urgent issues outside support hours go to the on-call engineer through the pager.",
+          "answer": "The pager is used for urgent issues outside the support hours.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "rank": 3,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 0.3333333333333333,
+          "rank_precision": 0.3333333333333333
+        },
+        {
+          "id": 36,
+          "question": "Which role approves refund requests over 250 dollars?",
+          "reference": "The finance lead approves refunds above 250 dollars.",
+          "answer": "The finance lead approves refund requests over 250 dollars.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 37,
+          "question": "When is the on-call engineer contacted?",
+          "reference": "The on-call engineer is contacted for urgent issues outside support hours (09:00-18:00 CET, Monday to Friday).",
+          "answer": "Urgent issues outside the normal support hours go to the on-call engineer.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        }
+      ],
+      "elapsed_seconds": 1675.87
+    },
+    "bm25": {
+      "labeled": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.25,
+        "mrr": 0.982,
+        "rank_precision": 0.982,
+        "hit_count": 37,
+        "question_count": 37
+      },
+      "ragas": {
+        "context_precision": 0.9482,
+        "context_precision_judged": 37,
+        "context_recall": 0.9363,
+        "context_recall_judged": 37,
+        "faithfulness": 0.9189,
+        "faithfulness_judged": 37,
+        "answer_relevancy": 0.409,
+        "answer_relevancy_judged": 37
+      },
+      "ragas_per_question": [
+        {
+          "id": 1,
+          "question": "What is the name of the handbook?",
+          "answer": "Northwind Operations Handbook",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.5581
+        },
+        {
+          "id": 2,
+          "question": "What kind of platform does Northwind run?",
+          "answer": "A support platform for independent bookshops.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.2351
+        },
+        {
+          "id": 3,
+          "question": "Who is Northwind's platform built for?",
+          "answer": "Independent bookshops.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0837
+        },
+        {
+          "id": 4,
+          "question": "How many partner teams does the platform serve?",
+          "answer": "The platform serves 12 partner teams.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 1.0
+        },
+        {
+          "id": 5,
+          "question": "How many regions do the 12 partner teams cover?",
+          "answer": "Three regions.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.6245
+        },
+        {
+          "id": 6,
+          "question": "What is the monthly operations budget?",
+          "answer": "4,000 dollars",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 7,
+          "question": "How is the monthly operations budget divided?",
+          "answer": "It is split evenly between hosting, support staff, and tooling.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.4082
+        },
+        {
+          "id": 8,
+          "question": "Which three areas share the monthly operations budget?",
+          "answer": "Three areas share the monthly operations budget: hosting, support staff, and tooling.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.9448
+        },
+        {
+          "id": 9,
+          "question": "How much money does Northwind spend on operations each month?",
+          "answer": "4,000 dollars",
+          "context_precision": 0.3333,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 10,
+          "question": "How many partner teams does Northwind support?",
+          "answer": "Northwind supports 12 partner teams.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 1.0
+        },
+        {
+          "id": 11,
+          "question": "How long does onboarding a new partner take?",
+          "answer": "Two weeks.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.184
+        },
+        {
+          "id": 12,
+          "question": "What happens during the first week of partner onboarding?",
+          "answer": "The first week covers catalogue import.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 13,
+          "question": "What is covered in the second week of onboarding?",
+          "answer": "Staff training and a trial run.",
+          "context_precision": 0.75,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.4418
+        },
+        {
+          "id": 14,
+          "question": "During which week of onboarding is catalogue import done?",
+          "answer": "During the first week.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 15,
+          "question": "When do staff training and a trial run take place?",
+          "answer": "The second week.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 16,
+          "question": "What does the first week of onboarding a new partner involve?",
+          "answer": "The first week involves catalogue import.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.4855
+        },
+        {
+          "id": 17,
+          "question": "What happens after catalogue import during partner onboarding?",
+          "answer": "Staff training and a trial run.",
+          "context_precision": 1.0,
+          "context_recall": 0.1429,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.1631
+        },
+        {
+          "id": 18,
+          "question": "How many weeks does it take to onboard a new partner?",
+          "answer": "Two weeks.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.2522
+        },
+        {
+          "id": 19,
+          "question": "What are Northwind's support hours?",
+          "answer": "09:00 to 18:00 CET, Monday to Friday.",
+          "context_precision": 0.75,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.4706
+        },
+        {
+          "id": 20,
+          "question": "On which days is support available?",
+          "answer": "Monday to Friday",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.4804
+        },
+        {
+          "id": 21,
+          "question": "Which time zone are the support hours in?",
+          "answer": "CET",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 22,
+          "question": "What time does support open and close?",
+          "answer": "09:00 to 18:00 CET, Monday to Friday.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.5511
+        },
+        {
+          "id": 23,
+          "question": "Who handles urgent issues outside support hours?",
+          "answer": "The on-call engineer through the pager handles urgent issues outside support hours.",
+          "context_precision": 0.75,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 1.0
+        },
+        {
+          "id": 24,
+          "question": "How are urgent issues outside support hours reported?",
+          "answer": "Urgent issues outside support hours are reported to the on-call engineer through the pager.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.8966
+        },
+        {
+          "id": 25,
+          "question": "What are support hours in CET on weekdays?",
+          "answer": "09:00 to 18:00",
+          "context_precision": 0.75,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.5864
+        },
+        {
+          "id": 26,
+          "question": "Is support available on weekends?",
+          "answer": "No.",
+          "context_precision": 1.0,
+          "context_recall": 0.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 27,
+          "question": "What is the refund threshold that requires approval?",
+          "answer": "250 dollars.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.2751
+        },
+        {
+          "id": 28,
+          "question": "Who must approve refunds above 250 dollars?",
+          "answer": "The finance lead must approve refunds above 250 dollars.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.7353
+        },
+        {
+          "id": 29,
+          "question": "Does a 300 dollar refund need approval?",
+          "answer": "No.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 0.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 30,
+          "question": "Who approves large refunds at Northwind?",
+          "answer": "The finance lead approves refunds above 250 dollars.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.649
+        },
+        {
+          "id": 31,
+          "question": "What has to happen for refunds over 250 dollars?",
+          "answer": "Refunds above 250 dollars need approval from the finance lead.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 0.5,
+          "answer_relevancy": 0.8414
+        },
+        {
+          "id": 32,
+          "question": "How much can be refunded without finance lead approval?",
+          "answer": "250 dollars or less.",
+          "context_precision": 1.0,
+          "context_recall": 0.5,
+          "faithfulness": 0.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 33,
+          "question": "What are the weekday support hours?",
+          "answer": "09:00 to 18:00 CET",
+          "context_precision": 0.75,
+          "context_recall": 1.0,
+          "faithfulness": 0.5,
+          "answer_relevancy": 0.4509
+        },
+        {
+          "id": 34,
+          "question": "Where do after-hours urgent issues go?",
+          "answer": "To the on-call engineer through the pager.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.3926
+        },
+        {
+          "id": 35,
+          "question": "What is the pager used for at Northwind?",
+          "answer": "The pager is used for on-call engineers to handle urgent issues outside regular support hours.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.7395
+        },
+        {
+          "id": 36,
+          "question": "Which role approves refund requests over 250 dollars?",
+          "answer": "The finance lead approves refund requests over 250 dollars.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.682
+        },
+        {
+          "id": 37,
+          "question": "When is the on-call engineer contacted?",
+          "answer": "Outside the support hours of 09:00 to 18:00 CET, Monday to Friday.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        }
+      ],
+      "retrieval_rows": [
+        {
+          "id": 1,
+          "question": "What is the name of the handbook?",
+          "reference": "The handbook is called Northwind Operations Handbook.",
+          "answer": "Northwind Operations Handbook",
+          "gold_chunk": 0,
+          "chunk_ids": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 2,
+          "question": "What kind of platform does Northwind run?",
+          "reference": "Northwind runs a small support platform for independent bookshops.",
+          "answer": "A support platform for independent bookshops.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 3,
+          "question": "Who is Northwind's platform built for?",
+          "reference": "It is built for independent bookshops.",
+          "answer": "Independent bookshops.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 4,
+          "question": "How many partner teams does the platform serve?",
+          "reference": "The platform serves 12 partner teams.",
+          "answer": "The platform serves 12 partner teams.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 5,
+          "question": "How many regions do the 12 partner teams cover?",
+          "reference": "The partner teams are spread across three regions.",
+          "answer": "Three regions.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 6,
+          "question": "What is the monthly operations budget?",
+          "reference": "The monthly operations budget is 4,000 dollars.",
+          "answer": "4,000 dollars",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 7,
+          "question": "How is the monthly operations budget divided?",
+          "reference": "It is split evenly between hosting, support staff and tooling.",
+          "answer": "It is split evenly between hosting, support staff, and tooling.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 8,
+          "question": "Which three areas share the monthly operations budget?",
+          "reference": "The budget is split evenly between hosting, support staff and tooling.",
+          "answer": "Three areas share the monthly operations budget: hosting, support staff, and tooling.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 9,
+          "question": "How much money does Northwind spend on operations each month?",
+          "reference": "Northwind's monthly operations budget is 4,000 dollars.",
+          "answer": "4,000 dollars",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 3,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 0.3333333333333333,
+          "rank_precision": 0.3333333333333333
+        },
+        {
+          "id": 10,
+          "question": "How many partner teams does Northwind support?",
+          "reference": "Northwind supports 12 partner teams across three regions.",
+          "answer": "Northwind supports 12 partner teams.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 11,
+          "question": "How long does onboarding a new partner take?",
+          "reference": "Onboarding a new partner takes about two weeks.",
+          "answer": "Two weeks.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 12,
+          "question": "What happens during the first week of partner onboarding?",
+          "reference": "The first week covers catalogue import.",
+          "answer": "The first week covers catalogue import.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 13,
+          "question": "What is covered in the second week of onboarding?",
+          "reference": "The second week covers staff training and a trial run.",
+          "answer": "Staff training and a trial run.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 14,
+          "question": "During which week of onboarding is catalogue import done?",
+          "reference": "Catalogue import is done in the first week.",
+          "answer": "During the first week.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 15,
+          "question": "When do staff training and a trial run take place?",
+          "reference": "They take place in the second week of onboarding.",
+          "answer": "The second week.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 16,
+          "question": "What does the first week of onboarding a new partner involve?",
+          "reference": "The first week covers catalogue import.",
+          "answer": "The first week involves catalogue import.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 17,
+          "question": "What happens after catalogue import during partner onboarding?",
+          "reference": "In the second week there is staff training and a trial run.",
+          "answer": "Staff training and a trial run.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 18,
+          "question": "How many weeks does it take to onboard a new partner?",
+          "reference": "It takes about two weeks.",
+          "answer": "Two weeks.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 19,
+          "question": "What are Northwind's support hours?",
+          "reference": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "answer": "09:00 to 18:00 CET, Monday to Friday.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 20,
+          "question": "On which days is support available?",
+          "reference": "Support is available Monday to Friday.",
+          "answer": "Monday to Friday",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 21,
+          "question": "Which time zone are the support hours in?",
+          "reference": "The support hours are in CET.",
+          "answer": "CET",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 22,
+          "question": "What time does support open and close?",
+          "reference": "Support runs from 09:00 to 18:00 CET.",
+          "answer": "09:00 to 18:00 CET, Monday to Friday.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 23,
+          "question": "Who handles urgent issues outside support hours?",
+          "reference": "Urgent issues outside those hours go to the on-call engineer.",
+          "answer": "The on-call engineer through the pager handles urgent issues outside support hours.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 24,
+          "question": "How are urgent issues outside support hours reported?",
+          "reference": "They go to the on-call engineer through the pager.",
+          "answer": "Urgent issues outside support hours are reported to the on-call engineer through the pager.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 25,
+          "question": "What are support hours in CET on weekdays?",
+          "reference": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "answer": "09:00 to 18:00",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 26,
+          "question": "Is support available on weekends?",
+          "reference": "No, support hours are Monday to Friday.",
+          "answer": "No.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 27,
+          "question": "What is the refund threshold that requires approval?",
+          "reference": "Refunds above 250 dollars need approval.",
+          "answer": "250 dollars.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 28,
+          "question": "Who must approve refunds above 250 dollars?",
+          "reference": "The finance lead must approve refunds above 250 dollars.",
+          "answer": "The finance lead must approve refunds above 250 dollars.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 29,
+          "question": "Does a 300 dollar refund need approval?",
+          "reference": "Yes, refunds above 250 dollars need approval from the finance lead.",
+          "answer": "No.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 30,
+          "question": "Who approves large refunds at Northwind?",
+          "reference": "The finance lead approves refunds above 250 dollars.",
+          "answer": "The finance lead approves refunds above 250 dollars.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 31,
+          "question": "What has to happen for refunds over 250 dollars?",
+          "reference": "They need approval from the finance lead.",
+          "answer": "Refunds above 250 dollars need approval from the finance lead.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 32,
+          "question": "How much can be refunded without finance lead approval?",
+          "reference": "Refunds up to 250 dollars do not need finance lead approval; anything above 250 dollars does.",
+          "answer": "250 dollars or less.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 33,
+          "question": "What are the weekday support hours?",
+          "reference": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "answer": "09:00 to 18:00 CET",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 34,
+          "question": "Where do after-hours urgent issues go?",
+          "reference": "They go to the on-call engineer through the pager.",
+          "answer": "To the on-call engineer through the pager.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 35,
+          "question": "What is the pager used for at Northwind?",
+          "reference": "Urgent issues outside support hours go to the on-call engineer through the pager.",
+          "answer": "The pager is used for on-call engineers to handle urgent issues outside regular support hours.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 36,
+          "question": "Which role approves refund requests over 250 dollars?",
+          "reference": "The finance lead approves refunds above 250 dollars.",
+          "answer": "The finance lead approves refund requests over 250 dollars.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 37,
+          "question": "When is the on-call engineer contacted?",
+          "reference": "The on-call engineer is contacted for urgent issues outside support hours (09:00-18:00 CET, Monday to Friday).",
+          "answer": "Outside the support hours of 09:00 to 18:00 CET, Monday to Friday.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        }
+      ],
+      "elapsed_seconds": 1354.95
+    },
+    "hybrid": {
+      "labeled": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.25,
+        "mrr": 0.9797,
+        "rank_precision": 0.9797,
+        "hit_count": 37,
+        "question_count": 37
+      },
+      "ragas": {
+        "context_precision": 0.9459,
+        "context_precision_judged": 37,
+        "context_recall": 0.9358,
+        "context_recall_judged": 37,
+        "faithfulness": 0.9054,
+        "faithfulness_judged": 37,
+        "answer_relevancy": 0.4028,
+        "answer_relevancy_judged": 37
+      },
+      "ragas_per_question": [
+        {
+          "id": 1,
+          "question": "What is the name of the handbook?",
+          "answer": "Northwind Operations Handbook",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.5581
+        },
+        {
+          "id": 2,
+          "question": "What kind of platform does Northwind run?",
+          "answer": "A support platform for independent bookshops.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.2351
+        },
+        {
+          "id": 3,
+          "question": "Who is Northwind's platform built for?",
+          "answer": "Independent bookshops.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0837
+        },
+        {
+          "id": 4,
+          "question": "How many partner teams does the platform serve?",
+          "answer": "The platform serves 12 partner teams.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 1.0
+        },
+        {
+          "id": 5,
+          "question": "How many regions do the 12 partner teams cover?",
+          "answer": "Three regions.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.6245
+        },
+        {
+          "id": 6,
+          "question": "What is the monthly operations budget?",
+          "answer": "4,000 dollars",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 7,
+          "question": "How is the monthly operations budget divided?",
+          "answer": "It is split evenly between hosting, support staff, and tooling.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.4082
+        },
+        {
+          "id": 8,
+          "question": "Which three areas share the monthly operations budget?",
+          "answer": "Three regions share the monthly operations budget.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 0.0,
+          "answer_relevancy": 0.8884
+        },
+        {
+          "id": 9,
+          "question": "How much money does Northwind spend on operations each month?",
+          "answer": "4,000 dollars",
+          "context_precision": 0.25,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 10,
+          "question": "How many partner teams does Northwind support?",
+          "answer": "Northwind supports 12 partner teams.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 1.0
+        },
+        {
+          "id": 11,
+          "question": "How long does onboarding a new partner take?",
+          "answer": "Two weeks.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.184
+        },
+        {
+          "id": 12,
+          "question": "What happens during the first week of partner onboarding?",
+          "answer": "Catalogue import is covered during the first week.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.2065
+        },
+        {
+          "id": 13,
+          "question": "What is covered in the second week of onboarding?",
+          "answer": "Staff training and a trial run.",
+          "context_precision": 0.75,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.4418
+        },
+        {
+          "id": 14,
+          "question": "During which week of onboarding is catalogue import done?",
+          "answer": "During the first week.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 15,
+          "question": "When do staff training and a trial run take place?",
+          "answer": "The second week.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 16,
+          "question": "What does the first week of onboarding a new partner involve?",
+          "answer": "The first week involves catalogue import.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.4855
+        },
+        {
+          "id": 17,
+          "question": "What happens after catalogue import during partner onboarding?",
+          "answer": "Staff training and a trial run.",
+          "context_precision": 1.0,
+          "context_recall": 0.125,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.1631
+        },
+        {
+          "id": 18,
+          "question": "How many weeks does it take to onboard a new partner?",
+          "answer": "Two weeks.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.2522
+        },
+        {
+          "id": 19,
+          "question": "What are Northwind's support hours?",
+          "answer": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.6464
+        },
+        {
+          "id": 20,
+          "question": "On which days is support available?",
+          "answer": "Monday to Friday",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.4804
+        },
+        {
+          "id": 21,
+          "question": "Which time zone are the support hours in?",
+          "answer": "CET",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 22,
+          "question": "What time does support open and close?",
+          "answer": "09:00 to 18:00 CET, Monday to Friday.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.5511
+        },
+        {
+          "id": 23,
+          "question": "Who handles urgent issues outside support hours?",
+          "answer": "The on-call engineer through the pager handles urgent issues outside support hours.",
+          "context_precision": 0.75,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 1.0
+        },
+        {
+          "id": 24,
+          "question": "How are urgent issues outside support hours reported?",
+          "answer": "Urgent issues outside support hours are reported to the on-call engineer through the pager.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.8966
+        },
+        {
+          "id": 25,
+          "question": "What are support hours in CET on weekdays?",
+          "answer": "09:00 to 18:00",
+          "context_precision": 0.75,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.5864
+        },
+        {
+          "id": 26,
+          "question": "Is support available on weekends?",
+          "answer": "No.",
+          "context_precision": 1.0,
+          "context_recall": 0.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 27,
+          "question": "What is the refund threshold that requires approval?",
+          "answer": "250 dollars.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.2751
+        },
+        {
+          "id": 28,
+          "question": "Who must approve refunds above 250 dollars?",
+          "answer": "The finance lead must approve refunds above 250 dollars.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.7353
+        },
+        {
+          "id": 29,
+          "question": "Does a 300 dollar refund need approval?",
+          "answer": "No.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 0.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 30,
+          "question": "Who approves large refunds at Northwind?",
+          "answer": "The finance lead approves refunds above 250 dollars.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.649
+        },
+        {
+          "id": 31,
+          "question": "What has to happen for refunds over 250 dollars?",
+          "answer": "Refunds above 250 dollars need approval from the finance lead.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.8414
+        },
+        {
+          "id": 32,
+          "question": "How much can be refunded without finance lead approval?",
+          "answer": "250 dollars or less.",
+          "context_precision": 0.75,
+          "context_recall": 0.5,
+          "faithfulness": 0.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 33,
+          "question": "What are the weekday support hours?",
+          "answer": "09:00 to 18:00 CET",
+          "context_precision": 0.75,
+          "context_recall": 1.0,
+          "faithfulness": 0.5,
+          "answer_relevancy": 0.4509
+        },
+        {
+          "id": 34,
+          "question": "Where do after-hours urgent issues go?",
+          "answer": "To the on-call engineer through the pager.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.3926
+        },
+        {
+          "id": 35,
+          "question": "What is the pager used for at Northwind?",
+          "answer": "The pager is used for urgent issues outside of regular support hours.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 36,
+          "question": "Which role approves refund requests over 250 dollars?",
+          "answer": "The finance lead approves refund requests over 250 dollars.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.8673
+        },
+        {
+          "id": 37,
+          "question": "When is the on-call engineer contacted?",
+          "answer": "Outside the support hours of 09:00 to 18:00 CET, Monday to Friday.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        }
+      ],
+      "retrieval_rows": [
+        {
+          "id": 1,
+          "question": "What is the name of the handbook?",
+          "reference": "The handbook is called Northwind Operations Handbook.",
+          "answer": "Northwind Operations Handbook",
+          "gold_chunk": 0,
+          "chunk_ids": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 2,
+          "question": "What kind of platform does Northwind run?",
+          "reference": "Northwind runs a small support platform for independent bookshops.",
+          "answer": "A support platform for independent bookshops.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 3,
+          "question": "Who is Northwind's platform built for?",
+          "reference": "It is built for independent bookshops.",
+          "answer": "Independent bookshops.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 4,
+          "question": "How many partner teams does the platform serve?",
+          "reference": "The platform serves 12 partner teams.",
+          "answer": "The platform serves 12 partner teams.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 5,
+          "question": "How many regions do the 12 partner teams cover?",
+          "reference": "The partner teams are spread across three regions.",
+          "answer": "Three regions.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 6,
+          "question": "What is the monthly operations budget?",
+          "reference": "The monthly operations budget is 4,000 dollars.",
+          "answer": "4,000 dollars",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 7,
+          "question": "How is the monthly operations budget divided?",
+          "reference": "It is split evenly between hosting, support staff and tooling.",
+          "answer": "It is split evenly between hosting, support staff, and tooling.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 8,
+          "question": "Which three areas share the monthly operations budget?",
+          "reference": "The budget is split evenly between hosting, support staff and tooling.",
+          "answer": "Three regions share the monthly operations budget.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 9,
+          "question": "How much money does Northwind spend on operations each month?",
+          "reference": "Northwind's monthly operations budget is 4,000 dollars.",
+          "answer": "4,000 dollars",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "rank": 4,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 0.25,
+          "rank_precision": 0.25
+        },
+        {
+          "id": 10,
+          "question": "How many partner teams does Northwind support?",
+          "reference": "Northwind supports 12 partner teams across three regions.",
+          "answer": "Northwind supports 12 partner teams.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 11,
+          "question": "How long does onboarding a new partner take?",
+          "reference": "Onboarding a new partner takes about two weeks.",
+          "answer": "Two weeks.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 12,
+          "question": "What happens during the first week of partner onboarding?",
+          "reference": "The first week covers catalogue import.",
+          "answer": "Catalogue import is covered during the first week.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 13,
+          "question": "What is covered in the second week of onboarding?",
+          "reference": "The second week covers staff training and a trial run.",
+          "answer": "Staff training and a trial run.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 14,
+          "question": "During which week of onboarding is catalogue import done?",
+          "reference": "Catalogue import is done in the first week.",
+          "answer": "During the first week.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 15,
+          "question": "When do staff training and a trial run take place?",
+          "reference": "They take place in the second week of onboarding.",
+          "answer": "The second week.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 16,
+          "question": "What does the first week of onboarding a new partner involve?",
+          "reference": "The first week covers catalogue import.",
+          "answer": "The first week involves catalogue import.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 17,
+          "question": "What happens after catalogue import during partner onboarding?",
+          "reference": "In the second week there is staff training and a trial run.",
+          "answer": "Staff training and a trial run.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 18,
+          "question": "How many weeks does it take to onboard a new partner?",
+          "reference": "It takes about two weeks.",
+          "answer": "Two weeks.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 19,
+          "question": "What are Northwind's support hours?",
+          "reference": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "answer": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 20,
+          "question": "On which days is support available?",
+          "reference": "Support is available Monday to Friday.",
+          "answer": "Monday to Friday",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 21,
+          "question": "Which time zone are the support hours in?",
+          "reference": "The support hours are in CET.",
+          "answer": "CET",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 22,
+          "question": "What time does support open and close?",
+          "reference": "Support runs from 09:00 to 18:00 CET.",
+          "answer": "09:00 to 18:00 CET, Monday to Friday.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 23,
+          "question": "Who handles urgent issues outside support hours?",
+          "reference": "Urgent issues outside those hours go to the on-call engineer.",
+          "answer": "The on-call engineer through the pager handles urgent issues outside support hours.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 24,
+          "question": "How are urgent issues outside support hours reported?",
+          "reference": "They go to the on-call engineer through the pager.",
+          "answer": "Urgent issues outside support hours are reported to the on-call engineer through the pager.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 25,
+          "question": "What are support hours in CET on weekdays?",
+          "reference": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "answer": "09:00 to 18:00",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 26,
+          "question": "Is support available on weekends?",
+          "reference": "No, support hours are Monday to Friday.",
+          "answer": "No.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 27,
+          "question": "What is the refund threshold that requires approval?",
+          "reference": "Refunds above 250 dollars need approval.",
+          "answer": "250 dollars.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 28,
+          "question": "Who must approve refunds above 250 dollars?",
+          "reference": "The finance lead must approve refunds above 250 dollars.",
+          "answer": "The finance lead must approve refunds above 250 dollars.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 29,
+          "question": "Does a 300 dollar refund need approval?",
+          "reference": "Yes, refunds above 250 dollars need approval from the finance lead.",
+          "answer": "No.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 30,
+          "question": "Who approves large refunds at Northwind?",
+          "reference": "The finance lead approves refunds above 250 dollars.",
+          "answer": "The finance lead approves refunds above 250 dollars.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 31,
+          "question": "What has to happen for refunds over 250 dollars?",
+          "reference": "They need approval from the finance lead.",
+          "answer": "Refunds above 250 dollars need approval from the finance lead.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 32,
+          "question": "How much can be refunded without finance lead approval?",
+          "reference": "Refunds up to 250 dollars do not need finance lead approval; anything above 250 dollars does.",
+          "answer": "250 dollars or less.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 33,
+          "question": "What are the weekday support hours?",
+          "reference": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "answer": "09:00 to 18:00 CET",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 34,
+          "question": "Where do after-hours urgent issues go?",
+          "reference": "They go to the on-call engineer through the pager.",
+          "answer": "To the on-call engineer through the pager.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 35,
+          "question": "What is the pager used for at Northwind?",
+          "reference": "Urgent issues outside support hours go to the on-call engineer through the pager.",
+          "answer": "The pager is used for urgent issues outside of regular support hours.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 36,
+          "question": "Which role approves refund requests over 250 dollars?",
+          "reference": "The finance lead approves refunds above 250 dollars.",
+          "answer": "The finance lead approves refund requests over 250 dollars.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 37,
+          "question": "When is the on-call engineer contacted?",
+          "reference": "The on-call engineer is contacted for urgent issues outside support hours (09:00-18:00 CET, Monday to Friday).",
+          "answer": "Outside the support hours of 09:00 to 18:00 CET, Monday to Friday.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        }
+      ],
+      "elapsed_seconds": 1375.96
+    },
+    "hybrid_rerank": {
+      "labeled": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.25,
+        "mrr": 1.0,
+        "rank_precision": 1.0,
+        "hit_count": 37,
+        "question_count": 37
+      },
+      "ragas": {
+        "context_precision": 0.9775,
+        "context_precision_judged": 37,
+        "context_recall": 0.9595,
+        "context_recall_judged": 37,
+        "faithfulness": 0.8649,
+        "faithfulness_judged": 37,
+        "answer_relevancy": 0.4174,
+        "answer_relevancy_judged": 37
+      },
+      "ragas_per_question": [
+        {
+          "id": 1,
+          "question": "What is the name of the handbook?",
+          "answer": "Northwind Operations Handbook",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.5581
+        },
+        {
+          "id": 2,
+          "question": "What kind of platform does Northwind run?",
+          "answer": "A support platform for independent bookshops.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.2351
+        },
+        {
+          "id": 3,
+          "question": "Who is Northwind's platform built for?",
+          "answer": "Independent bookshops.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0837
+        },
+        {
+          "id": 4,
+          "question": "How many partner teams does the platform serve?",
+          "answer": "The platform serves 12 partner teams.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 1.0
+        },
+        {
+          "id": 5,
+          "question": "How many regions do the 12 partner teams cover?",
+          "answer": "Three regions.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.6245
+        },
+        {
+          "id": 6,
+          "question": "What is the monthly operations budget?",
+          "answer": "4,000 dollars",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 7,
+          "question": "How is the monthly operations budget divided?",
+          "answer": "It is split evenly between hosting, support staff, and tooling.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.4082
+        },
+        {
+          "id": 8,
+          "question": "Which three areas share the monthly operations budget?",
+          "answer": "Three regions share the monthly operations budget.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 0.0,
+          "answer_relevancy": 0.8884
+        },
+        {
+          "id": 9,
+          "question": "How much money does Northwind spend on operations each month?",
+          "answer": "4,000 dollars",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 10,
+          "question": "How many partner teams does Northwind support?",
+          "answer": "Northwind supports 12 partner teams.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 1.0
+        },
+        {
+          "id": 11,
+          "question": "How long does onboarding a new partner take?",
+          "answer": "Two weeks.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.184
+        },
+        {
+          "id": 12,
+          "question": "What happens during the first week of partner onboarding?",
+          "answer": "Catalogue import is covered during the first week.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 0.5,
+          "answer_relevancy": 0.2065
+        },
+        {
+          "id": 13,
+          "question": "What is covered in the second week of onboarding?",
+          "answer": "Staff training and a trial run.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.4418
+        },
+        {
+          "id": 14,
+          "question": "During which week of onboarding is catalogue import done?",
+          "answer": "During the first week.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 15,
+          "question": "When do staff training and a trial run take place?",
+          "answer": "The second week.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 16,
+          "question": "What does the first week of onboarding a new partner involve?",
+          "answer": "The first week involves catalogue import.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.4855
+        },
+        {
+          "id": 17,
+          "question": "What happens after catalogue import during partner onboarding?",
+          "answer": "Staff training and a trial run.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.1631
+        },
+        {
+          "id": 18,
+          "question": "How many weeks does it take to onboard a new partner?",
+          "answer": "Two weeks.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.2522
+        },
+        {
+          "id": 19,
+          "question": "What are Northwind's support hours?",
+          "answer": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "context_precision": 0.8333,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.6464
+        },
+        {
+          "id": 20,
+          "question": "On which days is support available?",
+          "answer": "Monday to Friday",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.4804
+        },
+        {
+          "id": 21,
+          "question": "Which time zone are the support hours in?",
+          "answer": "CET",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 22,
+          "question": "What time does support open and close?",
+          "answer": "09:00 to 18:00 CET, Monday to Friday.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.5511
+        },
+        {
+          "id": 23,
+          "question": "Who handles urgent issues outside support hours?",
+          "answer": "The on-call engineer through the pager handles urgent issues outside support hours.",
+          "context_precision": 0.8333,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 1.0
+        },
+        {
+          "id": 24,
+          "question": "How are urgent issues outside support hours reported?",
+          "answer": "Urgent issues outside support hours are reported to the on-call engineer through the pager.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.8966
+        },
+        {
+          "id": 25,
+          "question": "What are support hours in CET on weekdays?",
+          "answer": "09:00 to 18:00",
+          "context_precision": 0.75,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.5864
+        },
+        {
+          "id": 26,
+          "question": "Is support available on weekends?",
+          "answer": "No.",
+          "context_precision": 1.0,
+          "context_recall": 0.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 27,
+          "question": "What is the refund threshold that requires approval?",
+          "answer": "The refund threshold that requires approval is above 250 dollars.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 1.0
+        },
+        {
+          "id": 28,
+          "question": "Who must approve refunds above 250 dollars?",
+          "answer": "The finance lead must approve refunds above 250 dollars.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.7353
+        },
+        {
+          "id": 29,
+          "question": "Does a 300 dollar refund need approval?",
+          "answer": "No.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 0.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 30,
+          "question": "Who approves large refunds at Northwind?",
+          "answer": "The finance lead approves refunds above 250 dollars.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.649
+        },
+        {
+          "id": 31,
+          "question": "What has to happen for refunds over 250 dollars?",
+          "answer": "Refunds above 250 dollars need approval from the finance lead.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.8414
+        },
+        {
+          "id": 32,
+          "question": "How much can be refunded without finance lead approval?",
+          "answer": "250 dollars or less.",
+          "context_precision": 1.0,
+          "context_recall": 0.5,
+          "faithfulness": 0.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 33,
+          "question": "What are the weekday support hours?",
+          "answer": "09:00 to 18:00 CET",
+          "context_precision": 0.75,
+          "context_recall": 1.0,
+          "faithfulness": 0.5,
+          "answer_relevancy": 0.4509
+        },
+        {
+          "id": 34,
+          "question": "Where do after-hours urgent issues go?",
+          "answer": "To the on-call engineer through the pager.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.3926
+        },
+        {
+          "id": 35,
+          "question": "What is the pager used for at Northwind?",
+          "answer": "The pager is used for urgent issues outside of regular support hours.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.0
+        },
+        {
+          "id": 36,
+          "question": "Which role approves refund requests over 250 dollars?",
+          "answer": "The finance lead approves refund requests over 250 dollars.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.682
+        },
+        {
+          "id": 37,
+          "question": "When is the on-call engineer contacted?",
+          "answer": "Outside the support hours of 09:00 to 18:00 CET, Monday to Friday.",
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "faithfulness": 0.0,
+          "answer_relevancy": 0.0
+        }
+      ],
+      "retrieval_rows": [
+        {
+          "id": 1,
+          "question": "What is the name of the handbook?",
+          "reference": "The handbook is called Northwind Operations Handbook.",
+          "answer": "Northwind Operations Handbook",
+          "gold_chunk": 0,
+          "chunk_ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 2,
+          "question": "What kind of platform does Northwind run?",
+          "reference": "Northwind runs a small support platform for independent bookshops.",
+          "answer": "A support platform for independent bookshops.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 3,
+          "question": "Who is Northwind's platform built for?",
+          "reference": "It is built for independent bookshops.",
+          "answer": "Independent bookshops.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 4,
+          "question": "How many partner teams does the platform serve?",
+          "reference": "The platform serves 12 partner teams.",
+          "answer": "The platform serves 12 partner teams.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 5,
+          "question": "How many regions do the 12 partner teams cover?",
+          "reference": "The partner teams are spread across three regions.",
+          "answer": "Three regions.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 6,
+          "question": "What is the monthly operations budget?",
+          "reference": "The monthly operations budget is 4,000 dollars.",
+          "answer": "4,000 dollars",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 7,
+          "question": "How is the monthly operations budget divided?",
+          "reference": "It is split evenly between hosting, support staff and tooling.",
+          "answer": "It is split evenly between hosting, support staff, and tooling.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 8,
+          "question": "Which three areas share the monthly operations budget?",
+          "reference": "The budget is split evenly between hosting, support staff and tooling.",
+          "answer": "Three regions share the monthly operations budget.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 9,
+          "question": "How much money does Northwind spend on operations each month?",
+          "reference": "Northwind's monthly operations budget is 4,000 dollars.",
+          "answer": "4,000 dollars",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 10,
+          "question": "How many partner teams does Northwind support?",
+          "reference": "Northwind supports 12 partner teams across three regions.",
+          "answer": "Northwind supports 12 partner teams.",
+          "gold_chunk": 1,
+          "chunk_ids": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 11,
+          "question": "How long does onboarding a new partner take?",
+          "reference": "Onboarding a new partner takes about two weeks.",
+          "answer": "Two weeks.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 12,
+          "question": "What happens during the first week of partner onboarding?",
+          "reference": "The first week covers catalogue import.",
+          "answer": "Catalogue import is covered during the first week.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            1,
+            0,
+            3
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 13,
+          "question": "What is covered in the second week of onboarding?",
+          "reference": "The second week covers staff training and a trial run.",
+          "answer": "Staff training and a trial run.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 14,
+          "question": "During which week of onboarding is catalogue import done?",
+          "reference": "Catalogue import is done in the first week.",
+          "answer": "During the first week.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 15,
+          "question": "When do staff training and a trial run take place?",
+          "reference": "They take place in the second week of onboarding.",
+          "answer": "The second week.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 16,
+          "question": "What does the first week of onboarding a new partner involve?",
+          "reference": "The first week covers catalogue import.",
+          "answer": "The first week involves catalogue import.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            1,
+            0,
+            3
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 17,
+          "question": "What happens after catalogue import during partner onboarding?",
+          "reference": "In the second week there is staff training and a trial run.",
+          "answer": "Staff training and a trial run.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            1,
+            0,
+            3
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 18,
+          "question": "How many weeks does it take to onboard a new partner?",
+          "reference": "It takes about two weeks.",
+          "answer": "Two weeks.",
+          "gold_chunk": 2,
+          "chunk_ids": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 19,
+          "question": "What are Northwind's support hours?",
+          "reference": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "answer": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 20,
+          "question": "On which days is support available?",
+          "reference": "Support is available Monday to Friday.",
+          "answer": "Monday to Friday",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 21,
+          "question": "Which time zone are the support hours in?",
+          "reference": "The support hours are in CET.",
+          "answer": "CET",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 22,
+          "question": "What time does support open and close?",
+          "reference": "Support runs from 09:00 to 18:00 CET.",
+          "answer": "09:00 to 18:00 CET, Monday to Friday.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 23,
+          "question": "Who handles urgent issues outside support hours?",
+          "reference": "Urgent issues outside those hours go to the on-call engineer.",
+          "answer": "The on-call engineer through the pager handles urgent issues outside support hours.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 24,
+          "question": "How are urgent issues outside support hours reported?",
+          "reference": "They go to the on-call engineer through the pager.",
+          "answer": "Urgent issues outside support hours are reported to the on-call engineer through the pager.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 25,
+          "question": "What are support hours in CET on weekdays?",
+          "reference": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "answer": "09:00 to 18:00",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 26,
+          "question": "Is support available on weekends?",
+          "reference": "No, support hours are Monday to Friday.",
+          "answer": "No.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 27,
+          "question": "What is the refund threshold that requires approval?",
+          "reference": "Refunds above 250 dollars need approval.",
+          "answer": "The refund threshold that requires approval is above 250 dollars.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 28,
+          "question": "Who must approve refunds above 250 dollars?",
+          "reference": "The finance lead must approve refunds above 250 dollars.",
+          "answer": "The finance lead must approve refunds above 250 dollars.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 29,
+          "question": "Does a 300 dollar refund need approval?",
+          "reference": "Yes, refunds above 250 dollars need approval from the finance lead.",
+          "answer": "No.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 30,
+          "question": "Who approves large refunds at Northwind?",
+          "reference": "The finance lead approves refunds above 250 dollars.",
+          "answer": "The finance lead approves refunds above 250 dollars.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 31,
+          "question": "What has to happen for refunds over 250 dollars?",
+          "reference": "They need approval from the finance lead.",
+          "answer": "Refunds above 250 dollars need approval from the finance lead.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 32,
+          "question": "How much can be refunded without finance lead approval?",
+          "reference": "Refunds up to 250 dollars do not need finance lead approval; anything above 250 dollars does.",
+          "answer": "250 dollars or less.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 33,
+          "question": "What are the weekday support hours?",
+          "reference": "Support hours are 09:00 to 18:00 CET, Monday to Friday.",
+          "answer": "09:00 to 18:00 CET",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            2,
+            0
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 34,
+          "question": "Where do after-hours urgent issues go?",
+          "reference": "They go to the on-call engineer through the pager.",
+          "answer": "To the on-call engineer through the pager.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 35,
+          "question": "What is the pager used for at Northwind?",
+          "reference": "Urgent issues outside support hours go to the on-call engineer through the pager.",
+          "answer": "The pager is used for urgent issues outside of regular support hours.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 36,
+          "question": "Which role approves refund requests over 250 dollars?",
+          "reference": "The finance lead approves refunds above 250 dollars.",
+          "answer": "The finance lead approves refund requests over 250 dollars.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        },
+        {
+          "id": 37,
+          "question": "When is the on-call engineer contacted?",
+          "reference": "The on-call engineer is contacted for urgent issues outside support hours (09:00-18:00 CET, Monday to Friday).",
+          "answer": "Outside the support hours of 09:00 to 18:00 CET, Monday to Friday.",
+          "gold_chunk": 3,
+          "chunk_ids": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "rank": 1,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "mrr": 1.0,
+          "rank_precision": 1.0
+        }
+      ],
+      "elapsed_seconds": 1336.59
+    }
+  }
+}

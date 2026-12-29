@@ -382,8 +382,10 @@ def write_markdown(report):
     lines.append("")
     lines.append(
         "Labeled metrics use the hand-labeled gold chunk for each question. "
-        "Rank precision is 1/rank of the gold chunk, which matches Ragas context "
-        "precision when there is one gold chunk per question."
+        "Rank precision is 1/rank of the gold chunk and recall@k checks whether "
+        "that chunk is in the top k. Ragas context precision and recall use the "
+        "judge LLM's own verdicts, so they can also score extra chunks as "
+        "relevant or miss a claim; per-question values are in the JSON report."
     )
     lines.append("")
 
